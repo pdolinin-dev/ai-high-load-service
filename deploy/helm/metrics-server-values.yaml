@@ -1,0 +1,11 @@
+args:
+  # Локальный Kind использует сертификаты kubelet без публичного центра сертификации.
+  - --kubelet-insecure-tls
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 200m
+    memory: 128Mi

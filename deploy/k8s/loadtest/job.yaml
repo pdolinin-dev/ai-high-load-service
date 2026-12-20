@@ -1,0 +1,66 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: locust-1000-rps
+  namespace: ai-high-load
+  labels:
+    app.kubernetes.io/name: locust
+    app.kubernetes.io/part-of: ai-high-load-service
+spec:
+  backoffLimit: 0
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: locust
+    spec:
+      restartPolicy: Never
+      # Генератор размещается на control-plane, чтобы не отнимать CPU у сервиса и Redis.
+      nodeSelector:
+        ingress-ready: "true"
+      tolerations:
+        - key: node-role.kubernetes.io/control-plane
+          operator: Exists
+          effect: NoSchedule
+      containers:
+        - name: locust
+          image: locustio/locust:2.48.0
+          imagePullPolicy: IfNotPresent
+          args:
+            - -f
+            - /mnt/locust/locustfile.py
+            - --headless
+            - -u
+            - "250"
+            - -r
+            - "25"
+            - -t
+            - 5m
+            - --host
+            - http://ai-high-load-service.ai-high-load.svc.cluster.local
+            - --csv
+            - /results/load-1000rps
+            - --html
+            - /results/load-1000rps.html
+            - --only-summary
+          env:
+            - name: TARGET_HOST_HEADER
+              value: ai-service.local
+          resources:
+            requests:
+              cpu: 500m
+              memory: 128Mi
+            limits:
+              cpu: "2"
+              memory: 512Mi
+          volumeMounts:
+            - name: script
+              mountPath: /mnt/locust
+              readOnly: true
+            - name: results
+              mountPath: /results
+      volumes:
+        - name: script
+          configMap:
+            name: locust-script
+        - name: results
+          emptyDir: {}

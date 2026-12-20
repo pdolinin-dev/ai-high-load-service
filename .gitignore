@@ -35,3 +35,7 @@ go.work.sum
 
 # Локальные инструменты проекта
 .tools/
+
+# Результаты нагрузочных тестов
+loadtest/results/*
+!loadtest/results/.gitkeep

@@ -10,10 +10,10 @@ master:
     enabled: false
   resources:
     requests:
-      cpu: 50m
+      cpu: 100m
       memory: 64Mi
     limits:
-      cpu: 250m
+      cpu: "1"
       memory: 192Mi
   configuration: |-
     maxmemory 128mb
@@ -22,6 +22,13 @@ master:
 
 metrics:
   enabled: true
+  resources:
+    requests:
+      cpu: 25m
+      memory: 32Mi
+    limits:
+      cpu: 100m
+      memory: 64Mi
   serviceMonitor:
     enabled: true
     namespace: monitoring

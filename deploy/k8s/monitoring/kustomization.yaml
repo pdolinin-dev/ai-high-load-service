@@ -3,3 +3,20 @@ kind: Kustomization
 resources:
   - service-monitor.yaml
   - prometheus-rule.yaml
+generatorOptions:
+  disableNameSuffixHash: true
+  labels:
+    grafana_dashboard: "1"
+configMapGenerator:
+  - name: ai-high-load-dashboard-traffic
+    namespace: monitoring
+    files:
+      - traffic.json=dashboards/traffic.json
+  - name: ai-high-load-dashboard-analytics
+    namespace: monitoring
+    files:
+      - analytics.json=dashboards/analytics.json
+  - name: ai-high-load-dashboard-scaling
+    namespace: monitoring
+    files:
+      - scaling.json=dashboards/scaling.json

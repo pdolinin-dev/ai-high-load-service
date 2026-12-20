@@ -1,0 +1,53 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "panels": [
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {"defaults": {"decimals": 0}, "overrides": []},
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0},
+      "id": 1,
+      "targets": [
+        {"expr": "kube_deployment_status_replicas_available{namespace=\"ai-high-load\",deployment=\"ai-high-load-service\"}", "legendFormat": "Доступно", "refId": "A"},
+        {"expr": "kube_horizontalpodautoscaler_status_desired_replicas{namespace=\"ai-high-load\",horizontalpodautoscaler=\"ai-high-load-service\"}", "legendFormat": "Желаемое", "refId": "B"}
+      ],
+      "title": "Количество реплик",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {"defaults": {"unit": "cores"}, "overrides": []},
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0},
+      "id": 2,
+      "targets": [{"expr": "sum(rate(container_cpu_usage_seconds_total{namespace=\"ai-high-load\",pod=~\"ai-high-load-service-.*\",container=\"service\"}[2m]))", "legendFormat": "CPU", "refId": "A"}],
+      "title": "CPU сервиса",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {"defaults": {"unit": "bytes"}, "overrides": []},
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8},
+      "id": 3,
+      "targets": [{"expr": "sum(container_memory_working_set_bytes{namespace=\"ai-high-load\",pod=~\"ai-high-load-service-.*\",container=\"service\"})", "legendFormat": "Память", "refId": "A"}],
+      "title": "Память сервиса",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {"defaults": {"unit": "percent"}, "overrides": []},
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 8},
+      "id": 4,
+      "targets": [{"expr": "kube_horizontalpodautoscaler_status_current_metric{namespace=\"ai-high-load\",horizontalpodautoscaler=\"ai-high-load-service\",metric_name=\"cpu\"}", "legendFormat": "CPU HPA", "refId": "A"}],
+      "title": "Текущая метрика HPA",
+      "type": "timeseries"
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 41,
+  "tags": ["ai-high-load", "kubernetes"],
+  "templating": {"list": []},
+  "time": {"from": "now-15m", "to": "now"},
+  "title": "AI High Load — Масштабирование",
+  "uid": "ai-high-load-scaling",
+  "version": 1
+}
