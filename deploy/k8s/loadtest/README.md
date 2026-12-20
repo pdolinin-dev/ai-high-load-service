@@ -10,15 +10,15 @@ kubectl create configmap locust-script `
   --dry-run=client -o yaml | kubectl apply -f -
 
 kubectl apply -f deploy/k8s/loadtest/job.yaml
-kubectl wait --for=condition=complete job/locust-1000-rps-v2 `
+kubectl wait --for=condition=complete job/locust-1000-rps-v3 `
   --namespace ai-high-load --timeout=10m
-kubectl logs job/locust-1000-rps-v2 --namespace ai-high-load
+kubectl logs job/locust-1000-rps-v3 --namespace ai-high-load
 ```
 
 Перед повторным запуском удаляется только завершённый Job:
 
 ```powershell
-kubectl delete job locust-1000-rps-v2 --namespace ai-high-load
+kubectl delete job locust-1000-rps-v3 --namespace ai-high-load
 ```
 
 Основной Job использует два процесса Locust и направляет запросы через
@@ -32,5 +32,6 @@ kubectl delete job locust-1000-rps-v2 --namespace ai-high-load
 CSV writer завершался с ошибкой при остановке. Логи и HPA сохраняются командой:
 
 ```powershell
-./scripts/collect-evidence.ps1 -RunName ingress-compact -JobName locust-1000-rps-v2
+./scripts/collect-evidence.ps1 -RunName ingress-limit2cpu -JobName locust-1000-rps-v3
+./scripts/check-load-result.ps1 -SummaryPath docs/evidence/ingress-limit2cpu/summary.json
 ```
