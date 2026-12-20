@@ -1,7 +1,7 @@
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: locust-1000-rps-v2
+  name: locust-1000-rps-v3
   namespace: ai-high-load
   labels:
     app.kubernetes.io/name: locust
@@ -37,7 +37,7 @@ spec:
             - -r
             - "25"
             - -t
-            - 5m
+            - 5m20s
             - --host
             - http://ingress-nginx-controller.ingress-nginx.svc.cluster.local
             - --json

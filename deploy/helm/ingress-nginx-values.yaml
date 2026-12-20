@@ -15,5 +15,5 @@ controller:
       cpu: 100m
       memory: 96Mi
     limits:
-      cpu: 500m
+      cpu: "2"
       memory: 256Mi
