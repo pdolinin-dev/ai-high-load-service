@@ -28,7 +28,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: service
-          image: ai-high-load-service:local
+          image: ai-high-load-service:compact
           imagePullPolicy: IfNotPresent
           ports:
             - name: http

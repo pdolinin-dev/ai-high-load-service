@@ -5,6 +5,7 @@ metadata:
   namespace: ai-high-load
 data:
   HTTP_ADDRESS: ":8080"
+  DEBUG_ADDRESS: ":6060"
   REDIS_ADDRESS: "redis-master:6379"
   REDIS_DATABASE: "0"
   ANALYTICS_WINDOW_SIZE: "50"

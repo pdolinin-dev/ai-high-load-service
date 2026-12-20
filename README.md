@@ -41,7 +41,8 @@ Content-Type: application/json
 
 ## Локальный запуск
 
-Требуются Go 1.22+, Docker и Docker Compose.
+Требуются Go 1.26+, Docker и Docker Compose. Исходное задание допускает Go 1.22+,
+но выбранные версии зависимостей требуют Go 1.26.
 
 ```powershell
 $env:Path += ";C:\Users\pavel\sdk\go1.26.1\bin"

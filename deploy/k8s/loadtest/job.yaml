@@ -1,7 +1,7 @@
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: locust-1000-rps
+  name: locust-1000-rps-v2
   namespace: ai-high-load
   labels:
     app.kubernetes.io/name: locust
@@ -29,6 +29,9 @@ spec:
             - -f
             - /mnt/locust/locustfile.py
             - --headless
+            - --processes
+            - "2"
+            - --reset-stats
             - -u
             - "250"
             - -r
@@ -36,11 +39,8 @@ spec:
             - -t
             - 5m
             - --host
-            - http://ai-high-load-service.ai-high-load.svc.cluster.local
-            - --csv
-            - /results/load-1000rps
-            - --html
-            - /results/load-1000rps.html
+            - http://ingress-nginx-controller.ingress-nginx.svc.cluster.local
+            - --json
             - --only-summary
           env:
             - name: TARGET_HOST_HEADER
@@ -50,7 +50,7 @@ spec:
               cpu: 500m
               memory: 128Mi
             limits:
-              cpu: "2"
+              cpu: "3"
               memory: 512Mi
           volumeMounts:
             - name: script

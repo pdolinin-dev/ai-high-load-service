@@ -2,6 +2,7 @@
 
 import os
 import random
+from uuid import uuid4
 from datetime import datetime, timezone
 
 from locust import FastHttpUser, constant_throughput, task
@@ -15,7 +16,7 @@ class MetricsUser(FastHttpUser):
 
     def on_start(self) -> None:
         self.sequence = 0
-        self.device_id = f"load-{id(self):x}"
+        self.device_id = f"load-{uuid4().hex}"
         self.host_header = os.getenv("TARGET_HOST_HEADER", "ai-service.local")
 
     @task

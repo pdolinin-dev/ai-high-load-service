@@ -5,6 +5,7 @@ import (
 	"errors"
 	"log/slog"
 	"net/http"
+	"net/http/pprof"
 	"os"
 	"os/signal"
 	"syscall"
@@ -95,6 +96,21 @@ func run(logger *slog.Logger) error {
 	}
 
 	serverErrors := make(chan error, 1)
+	// Профилирование включается отдельно и не публикуется через Service или Ingress.
+	if settings.DebugAddress != "" {
+		debugMux := http.NewServeMux()
+		debugMux.HandleFunc("/debug/pprof/", pprof.Index)
+		debugMux.HandleFunc("/debug/pprof/profile", pprof.Profile)
+		debugMux.HandleFunc("/debug/pprof/symbol", pprof.Symbol)
+		debugMux.HandleFunc("/debug/pprof/trace", pprof.Trace)
+		debugServer := &http.Server{Addr: settings.DebugAddress, Handler: debugMux, ReadHeaderTimeout: 5 * time.Second}
+		defer debugServer.Close()
+		go func() {
+			if err := debugServer.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
+				logger.Error("ошибка сервера профилирования", "error", err)
+			}
+		}()
+	}
 	go func() {
 		logger.Info("HTTP-сервер запущен", "address", settings.HTTPAddress)
 		serverErrors <- server.ListenAndServe()

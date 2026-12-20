@@ -3,8 +3,10 @@ package redisstore
 
 import (
 	"context"
+	"encoding/binary"
 	"encoding/json"
 	"fmt"
+	"math"
 	"strconv"
 	"time"
 
@@ -15,7 +17,7 @@ import (
 )
 
 const (
-	windowKeyPrefix = "metrics:window:"
+	windowKeyPrefix = "metrics:window:v2:"
 	latestKeyPrefix = "analytics:latest:"
 )
 
@@ -50,10 +52,9 @@ func New(config Config) *Repository {
 
 // AppendAndReadPrevious выполняет чтение и обновление окна одной Lua-командой.
 func (r *Repository) AppendAndReadPrevious(ctx context.Context, metric model.Metric, limit int) ([]model.Metric, error) {
-	payload, err := json.Marshal(metric)
-	if err != nil {
-		return nil, fmt.Errorf("marshal metric: %w", err)
-	}
+	// В окне нужны только CPU и RPS: два float64 занимают 16 байт.
+	// Исключение повторяющихся JSON-полей уменьшает сетевой трафик и затраты на разбор.
+	payload := encodeSample(metric)
 
 	ttlSeconds := int64(r.historyTTL / time.Second)
 	if ttlSeconds < 1 {
@@ -63,7 +64,7 @@ func (r *Repository) AppendAndReadPrevious(ctx context.Context, metric model.Met
 		ctx,
 		r.client,
 		[]string{windowKeyPrefix + metric.DeviceID},
-		string(payload),
+		string(payload[:]),
 		strconv.Itoa(limit),
 		strconv.FormatInt(ttlSeconds, 10),
 	).StringSlice()
@@ -75,13 +76,30 @@ func (r *Repository) AppendAndReadPrevious(ctx context.Context, metric model.Met
 	// хронологический порядок от старого значения к новому.
 	previous := make([]model.Metric, len(items))
 	for index, item := range items {
-		var value model.Metric
-		if unmarshalErr := json.Unmarshal([]byte(item), &value); unmarshalErr != nil {
-			return nil, fmt.Errorf("unmarshal metric history: %w", unmarshalErr)
+		value, decodeErr := decodeSample(item)
+		if decodeErr != nil {
+			return nil, decodeErr
 		}
 		previous[len(items)-1-index] = value
 	}
 	return previous, nil
+}
+
+func encodeSample(metric model.Metric) [16]byte {
+	var payload [16]byte
+	binary.BigEndian.PutUint64(payload[:8], math.Float64bits(metric.CPU))
+	binary.BigEndian.PutUint64(payload[8:], math.Float64bits(metric.RPS))
+	return payload
+}
+
+func decodeSample(payload string) (model.Metric, error) {
+	if len(payload) != 16 {
+		return model.Metric{}, fmt.Errorf("invalid history sample length: %d", len(payload))
+	}
+	return model.Metric{
+		CPU: math.Float64frombits(binary.BigEndian.Uint64([]byte(payload[:8]))),
+		RPS: math.Float64frombits(binary.BigEndian.Uint64([]byte(payload[8:]))),
+	}, nil
 }
 
 func (r *Repository) SetLatest(ctx context.Context, analysis model.Analysis, ttl time.Duration) error {

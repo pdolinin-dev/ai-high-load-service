@@ -35,6 +35,8 @@ go.work.sum
 
 # Локальные инструменты проекта
 .tools/
+__pycache__/
+*.pyc
 
 # Результаты нагрузочных тестов
 loadtest/results/*

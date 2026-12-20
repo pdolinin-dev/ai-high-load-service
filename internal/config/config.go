@@ -11,6 +11,7 @@ import (
 
 type Config struct {
 	HTTPAddress     string
+	DebugAddress    string
 	RedisAddress    string
 	RedisPassword   string
 	RedisDatabase   int
@@ -25,6 +26,7 @@ type Config struct {
 func Load() (Config, error) {
 	config := Config{
 		HTTPAddress:     envString("HTTP_ADDRESS", ":8080"),
+		DebugAddress:    os.Getenv("DEBUG_ADDRESS"),
 		RedisAddress:    envString("REDIS_ADDRESS", "localhost:6379"),
 		RedisPassword:   os.Getenv("REDIS_PASSWORD"),
 		WindowSize:      50,
