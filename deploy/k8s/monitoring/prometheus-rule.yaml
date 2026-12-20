@@ -1,0 +1,30 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: ai-high-load-service
+  namespace: monitoring
+  labels:
+    release: monitoring
+spec:
+  groups:
+    - name: ai-high-load-service
+      rules:
+        - alert: HighAnomalyRate
+          expr: sum(increase(anomalies_total[1m])) > 5
+          for: 1m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Обнаружено более пяти аномалий за минуту"
+            description: "Сервис зарегистрировал {{ $value }} аномалий за последнюю минуту."
+        - alert: HighHTTPErrorRate
+          expr: |
+            sum(rate(http_requests_total{code=~"5.."}[5m]))
+              /
+            clamp_min(sum(rate(http_requests_total[5m])), 0.001) > 0.01
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Доля HTTP 5xx превышает 1%"
+            description: "Более 1% запросов завершаются серверной ошибкой."

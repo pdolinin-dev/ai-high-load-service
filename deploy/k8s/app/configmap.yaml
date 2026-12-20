@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ai-high-load-service
+  namespace: ai-high-load
+data:
+  HTTP_ADDRESS: ":8080"
+  REDIS_ADDRESS: "redis-master:6379"
+  REDIS_DATABASE: "0"
+  ANALYTICS_WINDOW_SIZE: "50"
+  ANALYTICS_ZSCORE_THRESHOLD: "2"
+  ANALYTICS_WORKERS: "4"
+  ANALYTICS_QUEUE_SIZE: "4096"
+  REDIS_HISTORY_TTL: "1h"
+  REDIS_CACHE_TTL: "5m"

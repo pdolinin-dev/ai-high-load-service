@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: ai-high-load-service
+  namespace: ai-high-load
+  labels:
+    app.kubernetes.io/name: ai-high-load-service
+    app.kubernetes.io/part-of: ai-high-load-service
+spec:
+  selector:
+    app.kubernetes.io/name: ai-high-load-service
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+      protocol: TCP
