@@ -1,0 +1,54 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: locust-profile
+  namespace: ai-high-load
+spec:
+  backoffLimit: 0
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: locust
+    spec:
+      restartPolicy: Never
+      nodeSelector:
+        ingress-ready: "true"
+      tolerations:
+        - key: node-role.kubernetes.io/control-plane
+          operator: Exists
+          effect: NoSchedule
+      containers:
+        - name: locust
+          image: locustio/locust:2.48.0
+          args:
+            - -f
+            - /mnt/locust/locustfile.py
+            - --headless
+            - --processes
+            - "2"
+            - --reset-stats
+            - -u
+            - "240"
+            - -r
+            - "40"
+            - -t
+            - 90s
+            - --host
+            - http://ai-high-load-service.ai-high-load.svc.cluster.local
+            - --only-summary
+            - --json
+          resources:
+            requests:
+              cpu: 500m
+              memory: 128Mi
+            limits:
+              cpu: "3"
+              memory: 512Mi
+          volumeMounts:
+            - name: script
+              mountPath: /mnt/locust
+              readOnly: true
+      volumes:
+        - name: script
+          configMap:
+            name: locust-script

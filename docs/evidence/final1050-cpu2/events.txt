@@ -1,0 +1,63 @@
+﻿LAST SEEN   TYPE      REASON                         OBJECT                                         MESSAGE
+13h         Warning   FailedGetScale                 horizontalpodautoscaler/ai-high-load-service   Unauthorized
+13m         Normal    SandboxChanged                 pod/ai-high-load-service-6ffb4b9-c9x4g         Pod sandbox changed, it will be killed and re-created.
+13m         Normal    SandboxChanged                 pod/redis-master-0                             Pod sandbox changed, it will be killed and re-created.
+13m         Normal    SandboxChanged                 pod/ai-high-load-service-6ffb4b9-m5jzg         Pod sandbox changed, it will be killed and re-created.
+13m         Normal    Pulled                         pod/redis-master-0                             Container image "registry-1.docker.io/bitnami/redis:latest" already present on machine and can be accessed by the pod
+13m         Normal    Created                        pod/redis-master-0                             Container created
+13m         Normal    Created                        pod/redis-master-0                             Container created
+13m         Normal    Pulled                         pod/redis-master-0                             Container image "registry-1.docker.io/bitnami/redis-exporter:latest" already present on machine and can be accessed by the pod
+13m         Normal    Started                        pod/redis-master-0                             Container started
+13m         Normal    Started                        pod/redis-master-0                             Container started
+13m         Warning   Unhealthy                      pod/ai-high-load-service-6ffb4b9-m5jzg         Startup probe failed: Get "http://10.244.1.8:8080/healthz": dial tcp 10.244.1.8:8080: connect: connection refused
+13m         Normal    Sync                           ingress/ai-high-load-service                   Scheduled for sync
+13m         Warning   FailedGetResourceMetric        horizontalpodautoscaler/ai-high-load-service   failed to get cpu utilization: unable to get metrics for resource cpu: unable to fetch metrics from resource metrics API: the server is currently unable to handle the request (get pods.metrics.k8s.io)
+13m         Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/ai-high-load-service   invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: unable to fetch metrics from resource metrics API: the server is currently unable to handle the request (get pods.metrics.k8s.io)
+13m         Warning   Unhealthy                      pod/ai-high-load-service-6ffb4b9-c9x4g         Startup probe failed: Get "http://10.244.1.9:8080/healthz": dial tcp 10.244.1.9:8080: connect: connection refused
+13m         Warning   BackOff                        pod/ai-high-load-service-6ffb4b9-c9x4g         Back-off restarting failed container service in pod ai-high-load-service-6ffb4b9-c9x4g_ai-high-load(06969d74-0aff-4bf9-90ee-0aa187db93dd)
+13m         Warning   BackOff                        pod/ai-high-load-service-6ffb4b9-m5jzg         Back-off restarting failed container service in pod ai-high-load-service-6ffb4b9-m5jzg_ai-high-load(bc53e62f-33ce-4029-8ebd-9446a3dcd5ca)
+13m         Normal    Scheduled                      pod/locust-1050-rps-cpu2-check-hbfxn           Successfully assigned ai-high-load/locust-1050-rps-cpu2-check-hbfxn to ai-high-load-control-plane
+13m         Normal    SuccessfulCreate               job/locust-1050-rps-cpu2-check                 Created pod: locust-1050-rps-cpu2-check-hbfxn
+13m         Normal    Started                        pod/locust-1050-rps-cpu2-check-hbfxn           Container started
+13m         Normal    Created                        pod/locust-1050-rps-cpu2-check-hbfxn           Container created
+13m         Normal    Pulled                         pod/locust-1050-rps-cpu2-check-hbfxn           Container image "locustio/locust:2.48.0" already present on machine and can be accessed by the pod
+13m         Normal    Started                        pod/ai-high-load-service-6ffb4b9-m5jzg         Container started
+13m         Normal    Pulled                         pod/ai-high-load-service-6ffb4b9-m5jzg         Container image "ai-high-load-service:compact" already present on machine and can be accessed by the pod
+13m         Normal    Started                        pod/ai-high-load-service-6ffb4b9-c9x4g         Container started
+13m         Normal    Created                        pod/ai-high-load-service-6ffb4b9-c9x4g         Container created
+13m         Normal    Pulled                         pod/ai-high-load-service-6ffb4b9-c9x4g         Container image "ai-high-load-service:compact" already present on machine and can be accessed by the pod
+13m         Normal    Created                        pod/ai-high-load-service-6ffb4b9-m5jzg         Container created
+13m         Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/ai-high-load-service   invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+13m         Warning   FailedGetResourceMetric        horizontalpodautoscaler/ai-high-load-service   failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+12m         Normal    SuccessfulRescale              horizontalpodautoscaler/ai-high-load-service   New size: 4; reason: cpu resource utilization (percentage of request) above target
+12m         Normal    SuccessfulCreate               replicaset/ai-high-load-service-6ffb4b9        Created pod: ai-high-load-service-6ffb4b9-dhhxp
+12m         Normal    Scheduled                      pod/ai-high-load-service-6ffb4b9-dhhxp         Successfully assigned ai-high-load/ai-high-load-service-6ffb4b9-dhhxp to ai-high-load-worker
+12m         Normal    SuccessfulCreate               replicaset/ai-high-load-service-6ffb4b9        Created pod: ai-high-load-service-6ffb4b9-tw66s
+12m         Normal    ScalingReplicaSet              deployment/ai-high-load-service                Scaled up replica set ai-high-load-service-6ffb4b9 from 2 to 4
+12m         Normal    Scheduled                      pod/ai-high-load-service-6ffb4b9-tw66s         Successfully assigned ai-high-load/ai-high-load-service-6ffb4b9-tw66s to ai-high-load-worker
+12m         Normal    Created                        pod/ai-high-load-service-6ffb4b9-tw66s         Container created
+12m         Normal    Pulled                         pod/ai-high-load-service-6ffb4b9-tw66s         Container image "ai-high-load-service:compact" already present on machine and can be accessed by the pod
+12m         Normal    Pulled                         pod/ai-high-load-service-6ffb4b9-dhhxp         Container image "ai-high-load-service:compact" already present on machine and can be accessed by the pod
+12m         Normal    Created                        pod/ai-high-load-service-6ffb4b9-dhhxp         Container created
+12m         Normal    Started                        pod/ai-high-load-service-6ffb4b9-tw66s         Container started
+12m         Normal    Started                        pod/ai-high-load-service-6ffb4b9-dhhxp         Container started
+12m         Normal    ScalingReplicaSet              deployment/ai-high-load-service                Scaled up replica set ai-high-load-service-6ffb4b9 from 4 to 5
+12m         Normal    SuccessfulRescale              horizontalpodautoscaler/ai-high-load-service   New size: 5; reason: cpu resource utilization (percentage of request) above target
+12m         Normal    Scheduled                      pod/ai-high-load-service-6ffb4b9-tv94k         Successfully assigned ai-high-load/ai-high-load-service-6ffb4b9-tv94k to ai-high-load-worker
+12m         Normal    SuccessfulCreate               replicaset/ai-high-load-service-6ffb4b9        Created pod: ai-high-load-service-6ffb4b9-tv94k
+12m         Normal    Created                        pod/ai-high-load-service-6ffb4b9-tv94k         Container created
+12m         Normal    Pulled                         pod/ai-high-load-service-6ffb4b9-tv94k         Container image "ai-high-load-service:compact" already present on machine and can be accessed by the pod
+12m         Normal    Started                        pod/ai-high-load-service-6ffb4b9-tv94k         Container started
+11m         Warning   BackoffLimitExceeded           job/locust-1050-rps-cpu2-check                 Job has reached the specified backoff limit
+9m28s       Normal    Created                        pod/locust-1050-rps-cpu2-warm-zqlgq            Container created
+9m28s       Normal    Scheduled                      pod/locust-1050-rps-cpu2-warm-zqlgq            Successfully assigned ai-high-load/locust-1050-rps-cpu2-warm-zqlgq to ai-high-load-control-plane
+9m28s       Normal    SuccessfulCreate               job/locust-1050-rps-cpu2-warm                  Created pod: locust-1050-rps-cpu2-warm-zqlgq
+9m28s       Normal    Pulled                         pod/locust-1050-rps-cpu2-warm-zqlgq            Container image "locustio/locust:2.48.0" already present on machine and can be accessed by the pod
+9m28s       Normal    Started                        pod/locust-1050-rps-cpu2-warm-zqlgq            Container started
+7m52s       Normal    Completed                      job/locust-1050-rps-cpu2-warm                  Job completed
+7m14s       Normal    SuccessfulCreate               job/locust-final-1050-rps-cpu2                 Created pod: locust-final-1050-rps-cpu2-z2m7j
+7m14s       Normal    Scheduled                      pod/locust-final-1050-rps-cpu2-z2m7j           Successfully assigned ai-high-load/locust-final-1050-rps-cpu2-z2m7j to ai-high-load-control-plane
+7m13s       Normal    Started                        pod/locust-final-1050-rps-cpu2-z2m7j           Container started
+7m13s       Normal    Created                        pod/locust-final-1050-rps-cpu2-z2m7j           Container created
+7m13s       Normal    Pulled                         pod/locust-final-1050-rps-cpu2-z2m7j           Container image "locustio/locust:2.48.0" already present on machine and can be accessed by the pod
+106s        Normal    Completed                      job/locust-final-1050-rps-cpu2                 Job completed

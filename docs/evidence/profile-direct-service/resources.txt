@@ -1,0 +1,21 @@
+﻿NAME                                       READY   STATUS      RESTARTS   AGE     IP            NODE                         NOMINATED NODE   READINESS GATES
+pod/ai-high-load-service-9ff5697f4-kdklm   1/1     Running     0          4m24s   10.244.1.32   ai-high-load-worker          <none>           <none>
+pod/ai-high-load-service-9ff5697f4-lff5f   1/1     Running     0          6m57s   10.244.1.26   ai-high-load-worker          <none>           <none>
+pod/ai-high-load-service-9ff5697f4-mts8l   1/1     Running     0          4m54s   10.244.1.31   ai-high-load-worker          <none>           <none>
+pod/ai-high-load-service-9ff5697f4-srg58   1/1     Running     0          4m54s   10.244.1.30   ai-high-load-worker          <none>           <none>
+pod/ai-high-load-service-9ff5697f4-wspgl   1/1     Running     0          6m57s   10.244.1.25   ai-high-load-worker          <none>           <none>
+pod/locust-1000-rps-l2bj2                  0/1     Completed   0          17m     10.244.0.6    ai-high-load-control-plane   <none>           <none>
+pod/locust-profile-c9cft                   0/1     Completed   0          5m20s   10.244.0.7    ai-high-load-control-plane   <none>           <none>
+pod/redis-master-0                         2/2     Running     0          23m     10.244.1.19   ai-high-load-worker          <none>           <none>
+
+NAME                                                       REFERENCE                         TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/ai-high-load-service   Deployment/ai-high-load-service   cpu: 1%/70%   2         5         5          52m
+
+NAME                           TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE   SELECTOR
+service/ai-high-load-service   ClusterIP   10.96.146.144   <none>        80/TCP     52m   app.kubernetes.io/name=ai-high-load-service
+service/redis-headless         ClusterIP   None            <none>        6379/TCP   56m   app.kubernetes.io/instance=redis,app.kubernetes.io/name=redis
+service/redis-master           ClusterIP   10.96.244.29    <none>        6379/TCP   56m   app.kubernetes.io/component=master,app.kubernetes.io/instance=redis,app.kubernetes.io/name=redis
+service/redis-metrics          ClusterIP   10.96.187.46    <none>        9121/TCP   56m   app.kubernetes.io/instance=redis,app.kubernetes.io/name=redis
+
+NAME                                             CLASS   HOSTS              ADDRESS         PORTS   AGE
+ingress.networking.k8s.io/ai-high-load-service   nginx   ai-service.local   10.96.142.222   80      52m

@@ -1,0 +1,8 @@
+﻿NAME                                 CPU(cores)   MEMORY(bytes)   
+ai-high-load-service-6ffb4b9-c9x4g   294m         9Mi             
+ai-high-load-service-6ffb4b9-dhhxp   303m         9Mi             
+ai-high-load-service-6ffb4b9-m5jzg   295m         9Mi             
+ai-high-load-service-6ffb4b9-tv94k   303m         9Mi             
+ai-high-load-service-6ffb4b9-tw66s   296m         9Mi             
+locust-final-1050-rps-cpu2-z2m7j     1281m        72Mi            
+redis-master-0                       444m         27Mi            

@@ -1,0 +1,35 @@
+﻿[2026-12-21 08:28:39,663] locust-final-1050-rps-cpu2-z2m7j/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-21 08:28:39,751] locust-final-1050-rps-cpu2-z2m7j/INFO/locust.runners: locust-final-1050-rps-cpu2-z2m7j_6c2de536aeab4fca8fdcfb109b88a3ff (index 0) reported as ready. 1 workers connected.
+[2026-12-21 08:28:39,753] locust-final-1050-rps-cpu2-z2m7j/INFO/locust.runners: locust-final-1050-rps-cpu2-z2m7j_c7b4f3f9098e45c1ae61bf5bfd258696 (index 1) reported as ready. 2 workers connected.
+[2026-12-21 08:28:40,736] locust-final-1050-rps-cpu2-z2m7j/INFO/locust.main: Run time limit set to 320 seconds
+[2026-12-21 08:28:40,740] locust-final-1050-rps-cpu2-z2m7j/INFO/locust.runners: Sending spawn jobs of 210 users at 25.00 spawn rate to 2 ready workers
+[2026-12-21 08:28:48,960] locust-final-1050-rps-cpu2-z2m7j/INFO/locust.runners: Resetting stats
+
+[2026-12-21 08:28:48,961] locust-final-1050-rps-cpu2-z2m7j/INFO/locust.runners: All users spawned: {"MetricsUser": 210} (210 total users)
+[2026-12-21 08:28:49,054] locust-final-1050-rps-cpu2-z2m7j/INFO/locust.runners: Resetting stats
+
+[2026-12-21 08:28:49,138] locust-final-1050-rps-cpu2-z2m7j/INFO/locust.runners: Resetting stats
+
+[2026-12-21 08:34:00,693] locust-final-1050-rps-cpu2-z2m7j/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-21 08:34:00,700] locust-final-1050-rps-cpu2-z2m7j/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-21 08:34:00,703] locust-final-1050-rps-cpu2-z2m7j/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-21 08:34:00,869] locust-final-1050-rps-cpu2-z2m7j/INFO/locust.main: Shutting down (exit code 0)
+[2026-12-21 08:34:00,870] locust-final-1050-rps-cpu2-z2m7j/INFO/locust.runners: Worker 'locust-final-1050-rps-cpu2-z2m7j_6c2de536aeab4fca8fdcfb109b88a3ff' (index 0) quit. 0 workers ready.
+[2026-12-21 08:34:00,873] locust-final-1050-rps-cpu2-z2m7j/INFO/locust.main: Shutting down (exit code 0)
+[2026-12-21 08:34:00,873] locust-final-1050-rps-cpu2-z2m7j/INFO/locust.runners: Worker 'locust-final-1050-rps-cpu2-z2m7j_c7b4f3f9098e45c1ae61bf5bfd258696' (index 1) quit. 0 workers ready.
+[2026-12-21 08:34:00,873] locust-final-1050-rps-cpu2-z2m7j/INFO/locust.runners: The last worker quit, stopping test.
+RESULT_JSON={"average_ms": 19.280097358302093, "duration_seconds": 311.9051296710968, "failures": 0, "latency_pass": false, "p50_ms": 11, "p95_ms": 68, "p99_ms": 120, "reliability_pass": true, "requests": 327288, "rps": 1049.3190680933153, "throughput_pass": true}
+[2026-12-21 08:34:01,697] locust-final-1050-rps-cpu2-z2m7j/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     POST /api/v1/metrics                                                          327288     0(0.00%) |     19       1     313     11 | 1049.32        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    327288     0(0.00%) |     19       1     313     11 | 1049.32        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     POST /api/v1/metrics                                                                   11     16     21     26     44     68     99    120    200    260    310 327288
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             11     16     21     26     44     68     99    120    200    260    310 327288
+

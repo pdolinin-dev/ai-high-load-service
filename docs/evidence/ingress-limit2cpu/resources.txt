@@ -1,0 +1,23 @@
+﻿NAME                                       READY   STATUS      RESTARTS      AGE     IP            NODE                         NOMINATED NODE   READINESS GATES
+pod/ai-high-load-service-d87896786-645wg   1/1     Running     0             14m     10.244.1.18   ai-high-load-worker          <none>           <none>
+pod/ai-high-load-service-d87896786-8cnw6   1/1     Running     0             14m     10.244.1.16   ai-high-load-worker          <none>           <none>
+pod/ai-high-load-service-d87896786-f4v6m   1/1     Running     0             14m     10.244.1.17   ai-high-load-worker          <none>           <none>
+pod/ai-high-load-service-d87896786-q92zm   1/1     Running     0             15m     10.244.1.14   ai-high-load-worker          <none>           <none>
+pod/ai-high-load-service-d87896786-wdb7v   1/1     Running     0             15m     10.244.1.15   ai-high-load-worker          <none>           <none>
+pod/locust-1000-rps-l2bj2                  0/1     Completed   0             43m     <none>        ai-high-load-control-plane   <none>           <none>
+pod/locust-1000-rps-v2-zdh4m               0/1     Completed   0             15m     10.244.0.6    ai-high-load-control-plane   <none>           <none>
+pod/locust-1000-rps-v3-h77f7               0/1     Completed   0             6m26s   10.244.0.8    ai-high-load-control-plane   <none>           <none>
+pod/locust-profile-c9cft                   0/1     Completed   0             31m     <none>        ai-high-load-control-plane   <none>           <none>
+pod/redis-master-0                         2/2     Running     2 (18m ago)   49m     10.244.1.9    ai-high-load-worker          <none>           <none>
+
+NAME                                                       REFERENCE                         TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/ai-high-load-service   Deployment/ai-high-load-service   cpu: 1%/70%   2         5         5          77m
+
+NAME                           TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE   SELECTOR
+service/ai-high-load-service   ClusterIP   10.96.146.144   <none>        80/TCP     77m   app.kubernetes.io/name=ai-high-load-service
+service/redis-headless         ClusterIP   None            <none>        6379/TCP   82m   app.kubernetes.io/instance=redis,app.kubernetes.io/name=redis
+service/redis-master           ClusterIP   10.96.244.29    <none>        6379/TCP   82m   app.kubernetes.io/component=master,app.kubernetes.io/instance=redis,app.kubernetes.io/name=redis
+service/redis-metrics          ClusterIP   10.96.187.46    <none>        9121/TCP   82m   app.kubernetes.io/instance=redis,app.kubernetes.io/name=redis
+
+NAME                                             CLASS   HOSTS              ADDRESS         PORTS   AGE
+ingress.networking.k8s.io/ai-high-load-service   nginx   ai-service.local   10.96.142.222   80      77m

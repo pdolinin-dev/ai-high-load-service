@@ -1,0 +1,13 @@
+﻿{
+    "average_ms":  42.043944072563455,
+    "duration_seconds":  311.2651972770691,
+    "failures":  0,
+    "latency_pass":  false,
+    "p50_ms":  26,
+    "p95_ms":  150,
+    "p99_ms":  260,
+    "reliability_pass":  true,
+    "requests":  378607,
+    "rps":  1216.348641968435,
+    "throughput_pass":  true
+}

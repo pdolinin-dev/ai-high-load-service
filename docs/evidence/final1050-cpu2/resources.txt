@@ -1,0 +1,27 @@
+﻿NAME                                     READY   STATUS      RESTARTS      AGE     IP            NODE                         NOMINATED NODE   READINESS GATES
+pod/ai-high-load-service-6ffb4b9-c9x4g   1/1     Running     3 (13m ago)   15h     10.244.1.9    ai-high-load-worker          <none>           <none>
+pod/ai-high-load-service-6ffb4b9-dhhxp   1/1     Running     0             12m     10.244.1.12   ai-high-load-worker          <none>           <none>
+pod/ai-high-load-service-6ffb4b9-m5jzg   1/1     Running     3 (13m ago)   15h     10.244.1.8    ai-high-load-worker          <none>           <none>
+pod/ai-high-load-service-6ffb4b9-tv94k   1/1     Running     0             12m     10.244.1.13   ai-high-load-worker          <none>           <none>
+pod/ai-high-load-service-6ffb4b9-tw66s   1/1     Running     0             12m     10.244.1.11   ai-high-load-worker          <none>           <none>
+pod/locust-1000-rps-l2bj2                0/1     Completed   0             16h     <none>        ai-high-load-control-plane   <none>           <none>
+pod/locust-1000-rps-v2-zdh4m             0/1     Completed   0             15h     <none>        ai-high-load-control-plane   <none>           <none>
+pod/locust-1000-rps-v3-h77f7             0/1     Completed   0             15h     <none>        ai-high-load-control-plane   <none>           <none>
+pod/locust-1050-rps-check-h6xlx          0/1     Completed   0             15h     <none>        ai-high-load-control-plane   <none>           <none>
+pod/locust-1050-rps-cpu2-check-hbfxn     0/1     Error       0             13m     10.244.0.6    ai-high-load-control-plane   <none>           <none>
+pod/locust-1050-rps-cpu2-warm-zqlgq      0/1     Completed   0             9m27s   10.244.0.7    ai-high-load-control-plane   <none>           <none>
+pod/locust-final-1050-rps-cpu2-z2m7j     0/1     Completed   0             7m13s   10.244.0.8    ai-high-load-control-plane   <none>           <none>
+pod/locust-profile-c9cft                 0/1     Completed   0             16h     <none>        ai-high-load-control-plane   <none>           <none>
+pod/redis-master-0                       2/2     Running     4 (14m ago)   16h     10.244.1.10   ai-high-load-worker          <none>           <none>
+
+NAME                                                       REFERENCE                         TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/ai-high-load-service   Deployment/ai-high-load-service   cpu: 1%/70%   2         5         5          16h
+
+NAME                           TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE   SELECTOR
+service/ai-high-load-service   ClusterIP   10.96.146.144   <none>        80/TCP     16h   app.kubernetes.io/name=ai-high-load-service
+service/redis-headless         ClusterIP   None            <none>        6379/TCP   17h   app.kubernetes.io/instance=redis,app.kubernetes.io/name=redis
+service/redis-master           ClusterIP   10.96.244.29    <none>        6379/TCP   17h   app.kubernetes.io/component=master,app.kubernetes.io/instance=redis,app.kubernetes.io/name=redis
+service/redis-metrics          ClusterIP   10.96.187.46    <none>        9121/TCP   17h   app.kubernetes.io/instance=redis,app.kubernetes.io/name=redis
+
+NAME                                             CLASS   HOSTS              ADDRESS         PORTS   AGE
+ingress.networking.k8s.io/ai-high-load-service   nginx   ai-service.local   10.96.142.222   80      16h
