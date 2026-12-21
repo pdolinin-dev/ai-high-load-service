@@ -1,0 +1,114 @@
+﻿apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"cache-ab-service","namespace":"ai-high-load"},"spec":{"replicas":2,"selector":{"matchLabels":{"app.kubernetes.io/name":"cache-ab-service"}},"template":{"metadata":{"labels":{"app.kubernetes.io/name":"cache-ab-service"}},"spec":{"automountServiceAccountToken":false,"containers":[{"env":[{"name":"GOMAXPROCS","value":"1"},{"name":"REDIS_DATABASE","value":"1"},{"name":"REDIS_CACHE_TTL","value":"20m"},{"name":"REDIS_PASSWORD","valueFrom":{"secretKeyRef":{"key":"redis-password","name":"redis-auth"}}}],"envFrom":[{"configMapRef":{"name":"ai-high-load-service"}}],"image":"ai-high-load-service:cache-v1","imagePullPolicy":"IfNotPresent","livenessProbe":{"httpGet":{"path":"/healthz","port":"http"}},"name":"service","ports":[{"containerPort":8080,"name":"http"}],"readinessProbe":{"httpGet":{"path":"/readyz","port":"http"}},"resources":{"limits":{"cpu":"2","memory":"128Mi"},"requests":{"cpu":"100m","memory":"64Mi"}},"securityContext":{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true,"runAsNonRoot":true,"runAsUser":65532}}]}}}}
+  creationTimestamp: "2026-12-21T11:46:24Z"
+  generation: 1
+  name: cache-ab-service
+  namespace: ai-high-load
+  resourceVersion: "33204"
+  uid: e3cc6d79-f702-4efc-b555-c16774402614
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 2
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: cache-ab-service
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: cache-ab-service
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - env:
+        - name: GOMAXPROCS
+          value: "1"
+        - name: REDIS_DATABASE
+          value: "1"
+        - name: REDIS_CACHE_TTL
+          value: 20m
+        - name: REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: redis-password
+              name: redis-auth
+        envFrom:
+        - configMapRef:
+            name: ai-high-load-service
+        image: ai-high-load-service:cache-v1
+        imagePullPolicy: IfNotPresent
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: http
+            scheme: HTTP
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: service
+        ports:
+        - containerPort: 8080
+          name: http
+          protocol: TCP
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /readyz
+            port: http
+            scheme: HTTP
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          limits:
+            cpu: "2"
+            memory: 128Mi
+          requests:
+            cpu: 100m
+            memory: 64Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 65532
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      terminationGracePeriodSeconds: 30
+status:
+  availableReplicas: 2
+  conditions:
+  - lastTransitionTime: "2026-12-21T11:46:25Z"
+    lastUpdateTime: "2026-12-21T11:46:25Z"
+    message: Deployment has minimum availability.
+    reason: MinimumReplicasAvailable
+    status: "True"
+    type: Available
+  - lastTransitionTime: "2026-12-21T11:46:24Z"
+    lastUpdateTime: "2026-12-21T11:46:25Z"
+    message: ReplicaSet "cache-ab-service-846d669769" has successfully progressed.
+    reason: NewReplicaSetAvailable
+    status: "True"
+    type: Progressing
+  observedGeneration: 1
+  readyReplicas: 2
+  replicas: 2
+  terminatingReplicas: 0
+  updatedReplicas: 2

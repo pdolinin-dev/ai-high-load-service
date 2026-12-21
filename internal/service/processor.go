@@ -143,14 +143,38 @@ func (p *Processor) process(ctx context.Context, metric model.Metric) (model.Ana
 		rpsHistory[index] = previous.RPS
 	}
 
-	cpu, err := p.analyzer.Evaluate(cpuHistory, metric.CPU)
+	input := model.AnalysisInput{Metric: metric, CPUHistory: cpuHistory, RPSHistory: rpsHistory}
+	analysis, err := p.evaluate(input)
 	if err != nil {
 		p.metrics.RecordAnalyticsError()
+		return model.Analysis{}, err
+	}
+	if err := p.repo.SaveAnalysis(ctx, input, analysis, p.config.CacheTTL); err != nil {
+		p.metrics.RecordAnalyticsError()
+		return model.Analysis{}, fmt.Errorf("save latest analysis: %w", err)
+	}
+	p.metrics.RecordProcessed(analysis.CPU.Anomaly, analysis.RPS.Anomaly, time.Since(started))
+	return analysis, nil
+}
+
+// RecomputeLatest читает исходное окно и повторяет те же вычисления без кэша результата.
+// Чтение не изменяет окно, кэш и счётчики принятых событий или аномалий.
+func (p *Processor) RecomputeLatest(ctx context.Context, deviceID string) (model.Analysis, error) {
+	input, err := p.repo.GetAnalysisInput(ctx, deviceID)
+	if err != nil {
+		return model.Analysis{}, err
+	}
+	return p.evaluate(input)
+}
+
+func (p *Processor) evaluate(input model.AnalysisInput) (model.Analysis, error) {
+	metric := input.Metric
+	cpu, err := p.analyzer.Evaluate(input.CPUHistory, metric.CPU)
+	if err != nil {
 		return model.Analysis{}, fmt.Errorf("analyze cpu: %w", err)
 	}
-	rps, err := p.analyzer.Evaluate(rpsHistory, metric.RPS)
+	rps, err := p.analyzer.Evaluate(input.RPSHistory, metric.RPS)
 	if err != nil {
-		p.metrics.RecordAnalyticsError()
 		return model.Analysis{}, fmt.Errorf("analyze rps: %w", err)
 	}
 
@@ -161,12 +185,6 @@ func (p *Processor) process(ctx context.Context, metric model.Metric) (model.Ana
 		RPS:       fieldAnalysis(rps),
 		Anomaly:   cpu.Anomaly || rps.Anomaly,
 	}
-	if err := p.repo.SetLatest(ctx, analysis, p.config.CacheTTL); err != nil {
-		p.metrics.RecordAnalyticsError()
-		return model.Analysis{}, fmt.Errorf("cache latest analysis: %w", err)
-	}
-
-	p.metrics.RecordProcessed(cpu.Anomaly, rps.Anomaly, time.Since(started))
 	return analysis, nil
 }
 

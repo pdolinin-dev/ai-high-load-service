@@ -1,0 +1,31 @@
+﻿NAME                                        READY   STATUS      RESTARTS       AGE     IP            NODE                         NOMINATED NODE   READINESS GATES
+pod/ai-high-load-service-6cbf5dc89d-4sqp4   1/1     Running     0              12m     10.244.1.22   ai-high-load-worker          <none>           <none>
+pod/ai-high-load-service-6cbf5dc89d-hhjq2   1/1     Running     0              12m     10.244.1.23   ai-high-load-worker          <none>           <none>
+pod/ai-high-load-service-6cbf5dc89d-jzc44   1/1     Running     0              13m     10.244.1.20   ai-high-load-worker          <none>           <none>
+pod/ai-high-load-service-6cbf5dc89d-ljcnh   1/1     Running     0              13m     10.244.1.19   ai-high-load-worker          <none>           <none>
+pod/ai-high-load-service-6cbf5dc89d-pxrsv   1/1     Running     0              12m     10.244.1.21   ai-high-load-worker          <none>           <none>
+pod/locust-1000-rps-l2bj2                   0/1     Completed   0              19h     <none>        ai-high-load-control-plane   <none>           <none>
+pod/locust-1000-rps-v2-zdh4m                0/1     Completed   0              18h     <none>        ai-high-load-control-plane   <none>           <none>
+pod/locust-1000-rps-v3-h77f7                0/1     Completed   0              18h     <none>        ai-high-load-control-plane   <none>           <none>
+pod/locust-1050-rps-check-h6xlx             0/1     Completed   0              18h     <none>        ai-high-load-control-plane   <none>           <none>
+pod/locust-1050-rps-cpu2-check-hbfxn        0/1     Error       0              175m    10.244.0.6    ai-high-load-control-plane   <none>           <none>
+pod/locust-1050-rps-cpu2-warm-zqlgq         0/1     Completed   0              172m    10.244.0.7    ai-high-load-control-plane   <none>           <none>
+pod/locust-final-1050-rps-cpu2-z2m7j        0/1     Completed   0              169m    10.244.0.8    ai-high-load-control-plane   <none>           <none>
+pod/locust-profile-c9cft                    0/1     Completed   0              18h     <none>        ai-high-load-control-plane   <none>           <none>
+pod/locust-recovery-v1-1050-final-58d72     0/1     Completed   0              5m29s   10.244.0.12   ai-high-load-control-plane   <none>           <none>
+pod/locust-recovery-v1-500-final-g4t9q      0/1     Completed   0              10m     10.244.0.11   ai-high-load-control-plane   <none>           <none>
+pod/locust-recovery-v1-four-workers-v2rmd   0/1     Completed   0              15m     10.244.0.9    ai-high-load-control-plane   <none>           <none>
+pod/locust-recovery-v1-procs1-jtq45         0/1     Completed   0              13m     10.244.0.10   ai-high-load-control-plane   <none>           <none>
+pod/redis-master-0                          2/2     Running     4 (176m ago)   19h     10.244.1.10   ai-high-load-worker          <none>           <none>
+
+NAME                                                       REFERENCE                         TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/ai-high-load-service   Deployment/ai-high-load-service   cpu: 161%/70%   2         5         5          19h
+
+NAME                           TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE   SELECTOR
+service/ai-high-load-service   ClusterIP   10.96.146.144   <none>        80/TCP     19h   app.kubernetes.io/name=ai-high-load-service
+service/redis-headless         ClusterIP   None            <none>        6379/TCP   19h   app.kubernetes.io/instance=redis,app.kubernetes.io/name=redis
+service/redis-master           ClusterIP   10.96.244.29    <none>        6379/TCP   19h   app.kubernetes.io/component=master,app.kubernetes.io/instance=redis,app.kubernetes.io/name=redis
+service/redis-metrics          ClusterIP   10.96.187.46    <none>        9121/TCP   19h   app.kubernetes.io/instance=redis,app.kubernetes.io/name=redis
+
+NAME                                             CLASS   HOSTS              ADDRESS         PORTS   AGE
+ingress.networking.k8s.io/ai-high-load-service   nginx   ai-service.local   10.96.142.222   80      19h

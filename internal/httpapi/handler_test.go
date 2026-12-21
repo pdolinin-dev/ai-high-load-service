@@ -7,6 +7,7 @@ import (
 	"log/slog"
 	"net/http"
 	"net/http/httptest"
+	"reflect"
 	"strings"
 	"testing"
 	"time"
@@ -55,6 +56,29 @@ func TestIngestAndReadLatest(t *testing.T) {
 	}
 	if !analysis.CacheHit {
 		t.Fatalf("GET cache_hit = false, want true")
+	}
+	cached := analysis
+	request = httptest.NewRequest(http.MethodGet, "/api/v1/analyze/sensor-42?cache=off", nil)
+	response = httptest.NewRecorder()
+	handler.ServeHTTP(response, request)
+	if response.Code != http.StatusOK {
+		t.Fatalf("uncached GET status=%d, body=%s", response.Code, response.Body.String())
+	}
+	if err := json.Unmarshal(response.Body.Bytes(), &analysis); err != nil {
+		t.Fatal(err)
+	}
+	if analysis.CacheHit {
+		t.Fatal("recomputation unexpectedly used cached result")
+	}
+	cached.CacheHit = false
+	if !reflect.DeepEqual(cached, analysis) {
+		t.Fatalf("cache and recomputation differ: %+v / %+v", cached, analysis)
+	}
+	request = httptest.NewRequest(http.MethodGet, "/api/v1/analyze/sensor-42?cache=invalid", nil)
+	response = httptest.NewRecorder()
+	handler.ServeHTTP(response, request)
+	if response.Code != http.StatusBadRequest {
+		t.Fatalf("invalid cache mode status=%d", response.Code)
 	}
 }
 

@@ -2,12 +2,15 @@ package redisstore
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"os"
+	"reflect"
 	"testing"
 	"time"
 
 	"github.com/pdolinin-dev/ai-high-load-service/internal/model"
+	"github.com/pdolinin-dev/ai-high-load-service/internal/storage"
 )
 
 // Тест запускается явно с REDIS_TEST_ADDRESS и проверяет настоящий Redis.
@@ -23,7 +26,7 @@ func TestRedisWindowIntegration(t *testing.T) {
 	deviceID := fmt.Sprintf("integration-%d", time.Now().UnixNano())
 	t.Cleanup(func() {
 		// Удаляются только ключи, созданные данным тестом.
-		_ = repository.client.Del(context.Background(), windowKeyPrefix+deviceID, latestKeyPrefix+deviceID).Err()
+		_ = repository.client.Del(context.Background(), windowKeyPrefix+deviceID, latestKeyPrefix+deviceID, inputKeyPrefix+deviceID).Err()
 	})
 	for i := 0; i < 60; i++ {
 		metric := model.Metric{DeviceID: deviceID, Timestamp: time.Now().UTC(), CPU: float64(i), RPS: float64(i * 10)}
@@ -55,5 +58,31 @@ func TestRedisWindowIntegration(t *testing.T) {
 	}
 	if length := repository.client.LLen(ctx, windowKeyPrefix+deviceID).Val(); length != 50 {
 		t.Fatalf("Redis list length = %d, want 50", length)
+	}
+	input := model.AnalysisInput{
+		Metric:     model.Metric{DeviceID: deviceID, Timestamp: analysis.Timestamp, CPU: 50, RPS: 1000},
+		CPUHistory: []float64{49, 50, 51}, RPSHistory: []float64{900, 1000, 1100},
+	}
+	if err := repository.SaveAnalysis(ctx, input, analysis, 30*time.Second); err != nil {
+		t.Fatal(err)
+	}
+	actualInput, err := repository.GetAnalysisInput(ctx, deviceID)
+	if err != nil || !reflect.DeepEqual(input, actualInput) {
+		t.Fatalf("input round trip=%+v, %v", actualInput, err)
+	}
+	if ttl := repository.client.TTL(ctx, inputKeyPrefix+deviceID).Val(); ttl <= 30*time.Second || ttl > time.Minute {
+		t.Fatalf("source TTL=%v, expected history TTL", ttl)
+	}
+	if ttl := repository.client.TTL(ctx, latestKeyPrefix+deviceID).Val(); ttl <= 0 || ttl > 30*time.Second {
+		t.Fatalf("cache TTL=%v", ttl)
+	}
+	if err := repository.client.Del(ctx, latestKeyPrefix+deviceID).Err(); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := repository.GetLatest(ctx, deviceID); !errors.Is(err, storage.ErrNotFound) {
+		t.Fatalf("deleted cache error=%v", err)
+	}
+	if _, err := repository.GetAnalysisInput(ctx, deviceID); err != nil {
+		t.Fatalf("source must survive cache deletion: %v", err)
 	}
 }

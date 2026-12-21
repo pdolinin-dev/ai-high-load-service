@@ -1,0 +1,16 @@
+﻿{
+    "average_ms":  32.180949882645905,
+    "duration_seconds":  315.0858201980591,
+    "failures":  0,
+    "p50_ms":  29,
+    "p95_ms":  61,
+    "p99_ms":  84,
+    "reliability_pass":  true,
+    "requests":  329616,
+    "rps":  1046.114991124664,
+    "required_rps":  1000,
+    "throughput_pass":  true,
+    "latency_pass":  true,
+    "p95_goal_pass":  false,
+    "latency_criterion":  "average_ms \u003c 50; percentile unspecified in assignment"
+}

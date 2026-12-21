@@ -1,0 +1,6 @@
+﻿PASS: /healthz = 200
+PASS: /readyz = 503
+PASS: /readyz = 200
+PASS: /healthz = 200
+PASS: /readyz = 503
+PASS: HTTP ingestion recovered; application restarts=0

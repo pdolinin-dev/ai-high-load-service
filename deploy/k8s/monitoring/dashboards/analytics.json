@@ -25,7 +25,7 @@
       "fieldConfig": {"defaults": {"max": 100, "min": 0, "unit": "percent"}, "overrides": []},
       "gridPos": {"h": 8, "w": 8, "x": 0, "y": 8},
       "id": 3,
-      "targets": [{"expr": "100 * sum(rate(analytics_cache_requests_total{result=\"hit\"}[5m])) / clamp_min(sum(rate(analytics_cache_requests_total[5m])), 0.001)", "legendFormat": "Cache hit", "refId": "A"}],
+      "targets": [{"expr": "100 * sum(rate(analytics_cache_requests_total{result=\"hit\"}[5m])) / clamp_min(sum(rate(analytics_cache_requests_total{result=~\"hit|miss\"}[5m])), 0.001)", "legendFormat": "Cache hit", "refId": "A"}],
       "title": "Эффективность кэша",
       "type": "gauge"
     },

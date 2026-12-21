@@ -64,6 +64,14 @@ type Analysis struct {
 	CacheHit  bool          `json:"cache_hit"`
 }
 
+// AnalysisInput сохраняет ровно то окно, по которому вычислен результат.
+// Позднейшие события не меняют исходные данные уже сохранённого расчёта.
+type AnalysisInput struct {
+	Metric     Metric    `json:"metric"`
+	CPUHistory []float64 `json:"cpu_history"`
+	RPSHistory []float64 `json:"rps_history"`
+}
+
 func finite(value float64) bool {
 	return !math.IsNaN(value) && !math.IsInf(value, 0)
 }

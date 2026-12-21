@@ -2,6 +2,8 @@ package service
 
 import (
 	"context"
+	"math"
+	"reflect"
 	"testing"
 	"time"
 
@@ -60,4 +62,49 @@ func TestProcessorDetectsAnomalyAfterWarmup(t *testing.T) {
 
 func testMetric(cpu, rps float64) model.Metric {
 	return model.Metric{DeviceID: "sensor-42", Timestamp: time.Now().UTC(), CPU: cpu, RPS: rps}
+}
+
+func TestRecomputeUsesOriginalWindowAndDoesNotReadCache(t *testing.T) {
+	repo := storage.NewMemoryRepository()
+	analyzer, err := analytics.New(analytics.Config{WindowSize: 50, Threshold: 2})
+	if err != nil {
+		t.Fatal(err)
+	}
+	processor, err := NewProcessor(Config{Workers: 2, QueueSize: 16, Window: 50, CacheTTL: time.Minute}, repo, analyzer, observability.NewMetrics(prometheus.NewRegistry()))
+	if err != nil {
+		t.Fatal(err)
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	processor.Start(ctx)
+	t.Cleanup(func() { cancel(); processor.Close() })
+	var expected model.Analysis
+	for i := 0; i < 55; i++ {
+		metric := testMetric(50+5*math.Sin(float64(i)), 1000+float64(i*3))
+		if i == 54 {
+			metric.CPU = 99
+			metric.RPS = 3000
+		}
+		expected, err = processor.Submit(ctx, metric)
+		if err != nil {
+			t.Fatal(err)
+		}
+		actual, err := processor.RecomputeLatest(ctx, metric.DeviceID)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !reflect.DeepEqual(actual, expected) {
+			t.Fatalf("event %d: recomputed=%+v, original=%+v", i, actual, expected)
+		}
+	}
+	if !expected.Anomaly || expected.CPU.SampleCount != 50 {
+		t.Fatalf("expected full window and anomaly: %+v", expected)
+	}
+	// Подмена только готового результата не должна влиять на повторный расчёт.
+	if err := repo.SetLatest(ctx, model.Analysis{DeviceID: expected.DeviceID}, time.Minute); err != nil {
+		t.Fatal(err)
+	}
+	actual, err := processor.RecomputeLatest(ctx, expected.DeviceID)
+	if err != nil || !reflect.DeepEqual(actual, expected) {
+		t.Fatalf("recomputation depends on cache: %+v, %v", actual, err)
+	}
 }

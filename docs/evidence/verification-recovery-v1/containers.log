@@ -1,0 +1,25 @@
+﻿service-1  | {"time":"2026-12-21T11:00:39.097127598Z","level":"INFO","msg":"HTTP-сервер запущен","address":":8080"}
+redis-1    | 1:C 21 Dec 2026 11:00:48.024 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+service-1  | {"time":"2026-12-21T11:00:40.09803447Z","level":"WARN","msg":"ожидание Redis","attempt":1,"error":"ping redis: context deadline exceeded"}
+service-1  | {"time":"2026-12-21T11:00:42.098612443Z","level":"WARN","msg":"ожидание Redis","attempt":2,"error":"ping redis: context deadline exceeded"}
+service-1  | {"time":"2026-12-21T11:00:44.100122382Z","level":"WARN","msg":"ожидание Redis","attempt":3,"error":"ping redis: context deadline exceeded"}
+redis-1    | 1:C 21 Dec 2026 11:00:48.025 * Redis version=7.4.12, bits=64, commit=00000000, modified=0, pid=1, just started
+redis-1    | 1:C 21 Dec 2026 11:00:48.025 * Configuration loaded
+redis-1    | 1:M 21 Dec 2026 11:00:48.027 * monotonic clock: POSIX clock_gettime
+service-1  | {"time":"2026-12-21T11:00:46.101878238Z","level":"WARN","msg":"ожидание Redis","attempt":4,"error":"ping redis: context deadline exceeded"}
+service-1  | {"time":"2026-12-21T11:00:48.103256695Z","level":"WARN","msg":"ожидание Redis","attempt":5,"error":"ping redis: context deadline exceeded"}
+service-1  | {"time":"2026-12-21T11:00:50.104100415Z","level":"WARN","msg":"ожидание Redis","attempt":6,"error":"ping redis: context deadline exceeded"}
+service-1  | {"time":"2026-12-21T11:00:51.209709222Z","level":"INFO","msg":"Redis готов, сервис может принимать нагрузку"}
+redis-1    | 1:M 21 Dec 2026 11:00:48.033 * Running mode=standalone, port=6379.
+redis-1    | 1:M 21 Dec 2026 11:00:48.034 * Server initialized
+redis-1    | 1:M 21 Dec 2026 11:00:48.035 * Ready to accept connections tcp
+redis-1    | 1:signal-handler (1797850862) Received SIGTERM scheduling shutdown...
+redis-1    | 1:M 21 Dec 2026 11:01:02.813 * User requested shutdown...
+redis-1    | 1:M 21 Dec 2026 11:01:02.813 # Redis is now ready to exit, bye bye...
+redis-1    | 1:C 21 Dec 2026 11:01:05.255 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+redis-1    | 1:C 21 Dec 2026 11:01:05.255 * Redis version=7.4.12, bits=64, commit=00000000, modified=0, pid=1, just started
+redis-1    | 1:C 21 Dec 2026 11:01:05.255 * Configuration loaded
+redis-1    | 1:M 21 Dec 2026 11:01:05.256 * monotonic clock: POSIX clock_gettime
+redis-1    | 1:M 21 Dec 2026 11:01:05.259 * Running mode=standalone, port=6379.
+redis-1    | 1:M 21 Dec 2026 11:01:05.260 * Server initialized
+redis-1    | 1:M 21 Dec 2026 11:01:05.260 * Ready to accept connections tcp

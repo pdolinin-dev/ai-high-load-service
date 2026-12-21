@@ -19,6 +19,7 @@ import (
 const (
 	windowKeyPrefix = "metrics:window:v2:"
 	latestKeyPrefix = "analytics:latest:"
+	inputKeyPrefix  = "analytics:input:v1:"
 )
 
 var appendScript = redis.NewScript(`
@@ -128,6 +129,43 @@ func (r *Repository) GetLatest(ctx context.Context, deviceID string) (model.Anal
 		return model.Analysis{}, fmt.Errorf("unmarshal cached analysis: %w", err)
 	}
 	return analysis, nil
+}
+
+func (r *Repository) SaveAnalysis(ctx context.Context, input model.AnalysisInput, analysis model.Analysis, ttl time.Duration) error {
+	source, err := json.Marshal(input)
+	if err != nil {
+		return fmt.Errorf("marshal analysis input: %w", err)
+	}
+	cached, err := json.Marshal(analysis)
+	if err != nil {
+		return fmt.Errorf("marshal analysis: %w", err)
+	}
+	// Исходное окно и готовый результат публикуются одной транзакцией.
+	// Поэтому оба режима чтения относятся к одному сохранённому событию.
+	_, err = r.client.TxPipelined(ctx, func(pipe redis.Pipeliner) error {
+		pipe.Set(ctx, inputKeyPrefix+analysis.DeviceID, source, r.historyTTL)
+		pipe.Set(ctx, latestKeyPrefix+analysis.DeviceID, cached, ttl)
+		return nil
+	})
+	if err != nil {
+		return fmt.Errorf("save analysis snapshot: %w", err)
+	}
+	return nil
+}
+
+func (r *Repository) GetAnalysisInput(ctx context.Context, deviceID string) (model.AnalysisInput, error) {
+	payload, err := r.client.Get(ctx, inputKeyPrefix+deviceID).Bytes()
+	if err == redis.Nil {
+		return model.AnalysisInput{}, storage.ErrNotFound
+	}
+	if err != nil {
+		return model.AnalysisInput{}, fmt.Errorf("read analysis input: %w", err)
+	}
+	var input model.AnalysisInput
+	if err := json.Unmarshal(payload, &input); err != nil {
+		return model.AnalysisInput{}, fmt.Errorf("unmarshal analysis input: %w", err)
+	}
+	return input, nil
 }
 
 func (r *Repository) Ping(ctx context.Context) error {

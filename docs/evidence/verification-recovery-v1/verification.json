@@ -1,0 +1,36 @@
+{
+  "image": "ai-high-load-service:recovery-v1",
+  "image_digest": "sha256:ab1d5d3c5da90675fadedc63ed810b57066cfcdc3a0759dcc7d7f299231a802c",
+  "image_size_bytes": 12947618,
+  "cold_start": {
+    "passed": true,
+    "health_without_redis": 200,
+    "readiness_without_redis": 503,
+    "readiness_after_redis_start": 200,
+    "http_ingestion_after_redis_restart": "passed",
+    "application_restarts": 0,
+    "log": "recovery.log",
+    "environment": "isolated Docker Compose project"
+  },
+  "tests": {
+    "command": "go test -race -count=1 -cover -v ./...",
+    "passed": true,
+    "real_redis_integration_passed": true,
+    "accuracy_percent": 96.93,
+    "recall_percent": 100,
+    "false_positive_percent": 3.10,
+    "forecast_one_minus_mape_percent": 99.12,
+    "log": "go-tests.log"
+  },
+  "load_tests": {
+    "environment": "Kind, Locust through NGINX Ingress, GOMAXPROCS=1, 4 Locust workers",
+    "target_500": "../recovery-v1-500-final/summary.json",
+    "target_1050": "../recovery-v1-1050-final/summary.json",
+    "both_runs_over_300_seconds": true,
+    "both_runs_zero_reported_failures": true,
+    "both_runs_average_below_50_ms": true,
+    "p95_below_50_ms_at_500_rps": true,
+    "p95_below_50_ms_at_1000_rps": false,
+    "limitation": "Client p95 at 1046.11 RPS is 61 ms; the short-run result of 45 ms was not sustained in the full run."
+  }
+}

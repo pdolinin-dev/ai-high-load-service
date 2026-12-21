@@ -1,0 +1,47 @@
+﻿[2026-12-21 11:57:47,805] cache-ab-v1-repeat-3-recompute-9nxf5/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-21 11:57:47,866] cache-ab-v1-repeat-3-recompute-9nxf5/INFO/locust.runners: cache-ab-v1-repeat-3-recompute-9nxf5_3ec59eeafec44d84b4083a07fcb86d2a (index 0) reported as ready. 1 workers connected.
+[2026-12-21 11:57:47,869] cache-ab-v1-repeat-3-recompute-9nxf5/INFO/locust.runners: cache-ab-v1-repeat-3-recompute-9nxf5_c998ffaf15684bb8bc7a140267f8d58e (index 1) reported as ready. 2 workers connected.
+[2026-12-21 11:57:47,869] cache-ab-v1-repeat-3-recompute-9nxf5/INFO/locust.runners: cache-ab-v1-repeat-3-recompute-9nxf5_5c2c81e41d3640b0b1547c2211c7ad26 (index 2) reported as ready. 3 workers connected.
+[2026-12-21 11:57:47,870] cache-ab-v1-repeat-3-recompute-9nxf5/INFO/locust.runners: cache-ab-v1-repeat-3-recompute-9nxf5_3bfce55a96f14a66ad4dc12c246f0e02 (index 3) reported as ready. 4 workers connected.
+[2026-12-21 11:57:48,859] cache-ab-v1-repeat-3-recompute-9nxf5/INFO/locust.main: Run time limit set to 70 seconds
+[2026-12-21 11:57:48,860] cache-ab-v1-repeat-3-recompute-9nxf5/INFO/locust.runners: Sending spawn jobs of 100 users at 25.00 spawn rate to 4 ready workers
+[2026-12-21 11:57:51,877] cache-ab-v1-repeat-3-recompute-9nxf5/INFO/locust.runners: Resetting stats
+
+[2026-12-21 11:57:51,878] cache-ab-v1-repeat-3-recompute-9nxf5/INFO/locust.runners: All users spawned: {"CacheReadUser": 100} (100 total users)
+[2026-12-21 11:57:51,883] cache-ab-v1-repeat-3-recompute-9nxf5/INFO/locust.runners: Resetting stats
+
+[2026-12-21 11:57:51,888] cache-ab-v1-repeat-3-recompute-9nxf5/INFO/locust.runners: Resetting stats
+
+[2026-12-21 11:57:51,891] cache-ab-v1-repeat-3-recompute-9nxf5/INFO/locust.runners: Resetting stats
+
+[2026-12-21 11:57:51,892] cache-ab-v1-repeat-3-recompute-9nxf5/INFO/locust.runners: Resetting stats
+
+[2026-12-21 11:58:58,854] cache-ab-v1-repeat-3-recompute-9nxf5/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-21 11:58:58,855] cache-ab-v1-repeat-3-recompute-9nxf5/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-21 11:58:58,855] cache-ab-v1-repeat-3-recompute-9nxf5/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-21 11:58:58,855] cache-ab-v1-repeat-3-recompute-9nxf5/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-21 11:58:58,855] cache-ab-v1-repeat-3-recompute-9nxf5/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-21 11:58:58,922] cache-ab-v1-repeat-3-recompute-9nxf5/INFO/locust.main: Shutting down (exit code 0)
+[2026-12-21 11:58:58,923] cache-ab-v1-repeat-3-recompute-9nxf5/INFO/locust.runners: Worker 'cache-ab-v1-repeat-3-recompute-9nxf5_3ec59eeafec44d84b4083a07fcb86d2a' (index 0) quit. 0 workers ready.
+[2026-12-21 11:58:58,925] cache-ab-v1-repeat-3-recompute-9nxf5/INFO/locust.main: Shutting down (exit code 0)
+[2026-12-21 11:58:58,926] cache-ab-v1-repeat-3-recompute-9nxf5/INFO/locust.runners: Worker 'cache-ab-v1-repeat-3-recompute-9nxf5_3bfce55a96f14a66ad4dc12c246f0e02' (index 3) quit. 0 workers ready.
+[2026-12-21 11:58:58,946] cache-ab-v1-repeat-3-recompute-9nxf5/INFO/locust.main: Shutting down (exit code 0)
+[2026-12-21 11:58:58,946] cache-ab-v1-repeat-3-recompute-9nxf5/INFO/locust.runners: Worker 'cache-ab-v1-repeat-3-recompute-9nxf5_c998ffaf15684bb8bc7a140267f8d58e' (index 1) quit. 0 workers ready.
+[2026-12-21 11:58:58,962] cache-ab-v1-repeat-3-recompute-9nxf5/INFO/locust.main: Shutting down (exit code 0)
+[2026-12-21 11:58:58,962] cache-ab-v1-repeat-3-recompute-9nxf5/INFO/locust.runners: Worker 'cache-ab-v1-repeat-3-recompute-9nxf5_5c2c81e41d3640b0b1547c2211c7ad26' (index 2) quit. 0 workers ready.
+[2026-12-21 11:58:58,962] cache-ab-v1-repeat-3-recompute-9nxf5/INFO/locust.runners: The last worker quit, stopping test.
+[2026-12-21 11:58:59,858] cache-ab-v1-repeat-3-recompute-9nxf5/INFO/locust.main: Shutting down (exit code 0)
+RESULT_JSON={"average_ms": 13.956443108571621, "duration_seconds": 67.08328914642334, "failures": 0, "fixture_prefix": "cab-2ec62959621c", "mode": "recompute", "p50_ms": 13, "p95_ms": 25, "p99_ms": 34, "requests": 33600, "rps": 500.8698951338083}
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      GET analysis (recompute)                                                       33600     0(0.00%) |     13       2      59     13 |  500.87        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     33600     0(0.00%) |     13       2      59     13 |  500.87        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      GET analysis (recompute)                                                               13     15     17     18     21     25     31     34     45     52     59  33600
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             13     15     17     18     21     25     31     34     45     52     59  33600
+

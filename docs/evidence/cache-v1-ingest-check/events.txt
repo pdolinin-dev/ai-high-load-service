@@ -1,0 +1,110 @@
+﻿LAST SEEN   TYPE      REASON              OBJECT                                           MESSAGE
+57m         Normal    Completed           job/locust-recovery-v1-500-final                 Job completed
+57m         Normal    Scheduled           pod/locust-recovery-v1-1050-final-58d72          Successfully assigned ai-high-load/locust-recovery-v1-1050-final-58d72 to ai-high-load-control-plane
+57m         Normal    Pulled              pod/locust-recovery-v1-1050-final-58d72          Container image "locustio/locust:2.48.0" already present on machine and can be accessed by the pod
+57m         Normal    Created             pod/locust-recovery-v1-1050-final-58d72          Container created
+57m         Normal    Started             pod/locust-recovery-v1-1050-final-58d72          Container started
+57m         Normal    SuccessfulCreate    job/locust-recovery-v1-1050-final                Created pod: locust-recovery-v1-1050-final-58d72
+52m         Normal    Completed           job/locust-recovery-v1-1050-final                Job completed
+48m         Normal    Scheduled           pod/locust-recovery-v1-two-workers-check-b4rjk   Successfully assigned ai-high-load/locust-recovery-v1-two-workers-check-b4rjk to ai-high-load-control-plane
+48m         Normal    Pulled              pod/locust-recovery-v1-two-workers-check-b4rjk   Container image "locustio/locust:2.48.0" already present on machine and can be accessed by the pod
+48m         Normal    Created             pod/locust-recovery-v1-two-workers-check-b4rjk   Container created
+48m         Normal    Started             pod/locust-recovery-v1-two-workers-check-b4rjk   Container started
+48m         Normal    SuccessfulCreate    job/locust-recovery-v1-two-workers-check         Created pod: locust-recovery-v1-two-workers-check-b4rjk
+46m         Normal    Completed           job/locust-recovery-v1-two-workers-check         Job completed
+45m         Normal    Scheduled           pod/locust-recovery-v1-nodelay-check-5b7fz       Successfully assigned ai-high-load/locust-recovery-v1-nodelay-check-5b7fz to ai-high-load-control-plane
+45m         Normal    Pulled              pod/locust-recovery-v1-nodelay-check-5b7fz       Container image "locustio/locust:2.48.0" already present on machine and can be accessed by the pod
+45m         Normal    Created             pod/locust-recovery-v1-nodelay-check-5b7fz       Container created
+45m         Normal    SuccessfulCreate    job/locust-recovery-v1-nodelay-check             Created pod: locust-recovery-v1-nodelay-check-5b7fz
+45m         Normal    Started             pod/locust-recovery-v1-nodelay-check-5b7fz       Container started
+43m         Normal    Completed           job/locust-recovery-v1-nodelay-check             Job completed
+38m         Normal    Killing             pod/ai-high-load-service-6cbf5dc89d-hhjq2        Stopping container service
+38m         Warning   Unhealthy           pod/ai-high-load-service-6cbf5dc89d-hhjq2        Readiness probe failed: Get "http://10.244.1.23:8080/readyz": dial tcp 10.244.1.23:8080: connect: connection refused
+38m         Normal    SuccessfulDelete    replicaset/ai-high-load-service-6cbf5dc89d       Deleted pod: ai-high-load-service-6cbf5dc89d-hhjq2
+38m         Normal    SuccessfulRescale   horizontalpodautoscaler/ai-high-load-service     New size: 4; reason: All metrics below target
+38m         Normal    ScalingReplicaSet   deployment/ai-high-load-service                  Scaled down replica set ai-high-load-service-6cbf5dc89d from 5 to 4
+38m         Normal    SuccessfulDelete    replicaset/ai-high-load-service-6cbf5dc89d       Deleted pod: ai-high-load-service-6cbf5dc89d-ljcnh
+38m         Normal    SuccessfulRescale   horizontalpodautoscaler/ai-high-load-service     New size: 2; reason: All metrics below target
+38m         Normal    Killing             pod/ai-high-load-service-6cbf5dc89d-jzc44        Stopping container service
+38m         Normal    Killing             pod/ai-high-load-service-6cbf5dc89d-ljcnh        Stopping container service
+38m         Normal    ScalingReplicaSet   deployment/ai-high-load-service                  Scaled down replica set ai-high-load-service-6cbf5dc89d from 4 to 2
+38m         Normal    SuccessfulDelete    replicaset/ai-high-load-service-6cbf5dc89d       Deleted pod: ai-high-load-service-6cbf5dc89d-jzc44
+24m         Normal    SuccessfulCreate    replicaset/cache-ab-service-846d669769           Created pod: cache-ab-service-846d669769-hmnzh
+24m         Normal    Scheduled           pod/cache-ab-service-846d669769-scvnh            Successfully assigned ai-high-load/cache-ab-service-846d669769-scvnh to ai-high-load-worker
+24m         Normal    SuccessfulCreate    replicaset/cache-ab-service-846d669769           Created pod: cache-ab-service-846d669769-scvnh
+24m         Normal    Pulled              pod/cache-ab-service-846d669769-hmnzh            Container image "ai-high-load-service:cache-v1" already present on machine and can be accessed by the pod
+24m         Normal    Scheduled           pod/cache-ab-service-846d669769-hmnzh            Successfully assigned ai-high-load/cache-ab-service-846d669769-hmnzh to ai-high-load-worker
+24m         Normal    Created             pod/cache-ab-service-846d669769-scvnh            Container created
+24m         Normal    Created             pod/cache-ab-service-846d669769-hmnzh            Container created
+24m         Normal    ScalingReplicaSet   deployment/cache-ab-service                      Scaled up replica set cache-ab-service-846d669769 from 0 to 2
+24m         Normal    Pulled              pod/cache-ab-service-846d669769-scvnh            Container image "ai-high-load-service:cache-v1" already present on machine and can be accessed by the pod
+24m         Normal    Started             pod/cache-ab-service-846d669769-hmnzh            Container started
+24m         Normal    Started             pod/cache-ab-service-846d669769-scvnh            Container started
+24m         Warning   Unhealthy           pod/cache-ab-service-846d669769-scvnh            Readiness probe failed: Get "http://10.244.1.24:8080/readyz": dial tcp 10.244.1.24:8080: connect: connection refused
+24m         Normal    Scheduled           pod/cache-ab-v1-seed-2jc9q                       Successfully assigned ai-high-load/cache-ab-v1-seed-2jc9q to ai-high-load-control-plane
+24m         Normal    SuccessfulCreate    job/cache-ab-v1-seed                             Created pod: cache-ab-v1-seed-2jc9q
+24m         Normal    Started             pod/cache-ab-v1-seed-2jc9q                       Container started
+24m         Normal    Created             pod/cache-ab-v1-seed-2jc9q                       Container created
+24m         Normal    Pulled              pod/cache-ab-v1-seed-2jc9q                       Container image "locustio/locust:2.48.0" already present on machine and can be accessed by the pod
+24m         Normal    Sync                ingress/cache-ab-service                         Scheduled for sync
+24m         Normal    Completed           job/cache-ab-v1-seed                             Job completed
+24m         Normal    Started             pod/cache-ab-v1-1-cache-zgrbm                    Container started
+24m         Normal    Scheduled           pod/cache-ab-v1-1-cache-zgrbm                    Successfully assigned ai-high-load/cache-ab-v1-1-cache-zgrbm to ai-high-load-control-plane
+24m         Normal    Pulled              pod/cache-ab-v1-1-cache-zgrbm                    Container image "locustio/locust:2.48.0" already present on machine and can be accessed by the pod
+24m         Normal    Created             pod/cache-ab-v1-1-cache-zgrbm                    Container created
+24m         Normal    SuccessfulCreate    job/cache-ab-v1-1-cache                          Created pod: cache-ab-v1-1-cache-zgrbm
+22m         Normal    Completed           job/cache-ab-v1-1-cache                          Job completed
+22m         Normal    Scheduled           pod/cache-ab-v1-2-recompute-7gzt4                Successfully assigned ai-high-load/cache-ab-v1-2-recompute-7gzt4 to ai-high-load-control-plane
+22m         Normal    SuccessfulCreate    job/cache-ab-v1-2-recompute                      Created pod: cache-ab-v1-2-recompute-7gzt4
+22m         Normal    Pulled              pod/cache-ab-v1-2-recompute-7gzt4                Container image "locustio/locust:2.48.0" already present on machine and can be accessed by the pod
+22m         Normal    Created             pod/cache-ab-v1-2-recompute-7gzt4                Container created
+22m         Normal    Started             pod/cache-ab-v1-2-recompute-7gzt4                Container started
+21m         Normal    Completed           job/cache-ab-v1-2-recompute                      Job completed
+21m         Normal    SuccessfulCreate    job/cache-ab-v1-3-recompute                      Created pod: cache-ab-v1-3-recompute-gb5vd
+21m         Normal    Scheduled           pod/cache-ab-v1-3-recompute-gb5vd                Successfully assigned ai-high-load/cache-ab-v1-3-recompute-gb5vd to ai-high-load-control-plane
+21m         Normal    Created             pod/cache-ab-v1-3-recompute-gb5vd                Container created
+21m         Normal    Started             pod/cache-ab-v1-3-recompute-gb5vd                Container started
+21m         Normal    Pulled              pod/cache-ab-v1-3-recompute-gb5vd                Container image "locustio/locust:2.48.0" already present on machine and can be accessed by the pod
+20m         Normal    Completed           job/cache-ab-v1-3-recompute                      Job completed
+20m         Normal    SuccessfulCreate    job/cache-ab-v1-4-cache                          Created pod: cache-ab-v1-4-cache-t2whr
+20m         Normal    Scheduled           pod/cache-ab-v1-4-cache-t2whr                    Successfully assigned ai-high-load/cache-ab-v1-4-cache-t2whr to ai-high-load-control-plane
+20m         Normal    Pulled              pod/cache-ab-v1-4-cache-t2whr                    Container image "locustio/locust:2.48.0" already present on machine and can be accessed by the pod
+20m         Normal    Created             pod/cache-ab-v1-4-cache-t2whr                    Container created
+20m         Normal    Started             pod/cache-ab-v1-4-cache-t2whr                    Container started
+18m         Normal    Completed           job/cache-ab-v1-4-cache                          Job completed
+15m         Normal    Scheduled           pod/cache-ab-v1-repeat-seed-h76dp                Successfully assigned ai-high-load/cache-ab-v1-repeat-seed-h76dp to ai-high-load-control-plane
+15m         Normal    SuccessfulCreate    job/cache-ab-v1-repeat-seed                      Created pod: cache-ab-v1-repeat-seed-h76dp
+15m         Normal    Pulled              pod/cache-ab-v1-repeat-seed-h76dp                Container image "locustio/locust:2.48.0" already present on machine and can be accessed by the pod
+15m         Normal    Created             pod/cache-ab-v1-repeat-seed-h76dp                Container created
+15m         Normal    Started             pod/cache-ab-v1-repeat-seed-h76dp                Container started
+15m         Normal    Completed           job/cache-ab-v1-repeat-seed                      Job completed
+15m         Normal    Pulled              pod/cache-ab-v1-repeat-1-cache-mmtkj             Container image "locustio/locust:2.48.0" already present on machine and can be accessed by the pod
+15m         Normal    Created             pod/cache-ab-v1-repeat-1-cache-mmtkj             Container created
+15m         Normal    SuccessfulCreate    job/cache-ab-v1-repeat-1-cache                   Created pod: cache-ab-v1-repeat-1-cache-mmtkj
+15m         Normal    Scheduled           pod/cache-ab-v1-repeat-1-cache-mmtkj             Successfully assigned ai-high-load/cache-ab-v1-repeat-1-cache-mmtkj to ai-high-load-control-plane
+15m         Normal    Started             pod/cache-ab-v1-repeat-1-cache-mmtkj             Container started
+14m         Normal    Completed           job/cache-ab-v1-repeat-1-cache                   Job completed
+14m         Normal    SuccessfulCreate    job/cache-ab-v1-repeat-2-recompute               Created pod: cache-ab-v1-repeat-2-recompute-grfzx
+14m         Normal    Scheduled           pod/cache-ab-v1-repeat-2-recompute-grfzx         Successfully assigned ai-high-load/cache-ab-v1-repeat-2-recompute-grfzx to ai-high-load-control-plane
+14m         Normal    Started             pod/cache-ab-v1-repeat-2-recompute-grfzx         Container started
+14m         Normal    Created             pod/cache-ab-v1-repeat-2-recompute-grfzx         Container created
+14m         Normal    Pulled              pod/cache-ab-v1-repeat-2-recompute-grfzx         Container image "locustio/locust:2.48.0" already present on machine and can be accessed by the pod
+13m         Normal    Completed           job/cache-ab-v1-repeat-2-recompute               Job completed
+13m         Normal    Scheduled           pod/cache-ab-v1-repeat-3-recompute-9nxf5         Successfully assigned ai-high-load/cache-ab-v1-repeat-3-recompute-9nxf5 to ai-high-load-control-plane
+13m         Normal    Pulled              pod/cache-ab-v1-repeat-3-recompute-9nxf5         Container image "locustio/locust:2.48.0" already present on machine and can be accessed by the pod
+13m         Normal    Created             pod/cache-ab-v1-repeat-3-recompute-9nxf5         Container created
+13m         Normal    SuccessfulCreate    job/cache-ab-v1-repeat-3-recompute               Created pod: cache-ab-v1-repeat-3-recompute-9nxf5
+12m         Normal    Started             pod/cache-ab-v1-repeat-3-recompute-9nxf5         Container started
+11m         Normal    Completed           job/cache-ab-v1-repeat-3-recompute               Job completed
+11m         Normal    Scheduled           pod/cache-ab-v1-repeat-4-cache-sl95b             Successfully assigned ai-high-load/cache-ab-v1-repeat-4-cache-sl95b to ai-high-load-control-plane
+11m         Normal    Pulled              pod/cache-ab-v1-repeat-4-cache-sl95b             Container image "locustio/locust:2.48.0" already present on machine and can be accessed by the pod
+11m         Normal    Created             pod/cache-ab-v1-repeat-4-cache-sl95b             Container created
+11m         Normal    Started             pod/cache-ab-v1-repeat-4-cache-sl95b             Container started
+11m         Normal    SuccessfulCreate    job/cache-ab-v1-repeat-4-cache                   Created pod: cache-ab-v1-repeat-4-cache-sl95b
+10m         Normal    Completed           job/cache-ab-v1-repeat-4-cache                   Job completed
+9m15s       Normal    SuccessfulCreate    job/locust-cache-v1-ingest-check                 Created pod: locust-cache-v1-ingest-check-l4szv
+9m15s       Normal    Pulled              pod/locust-cache-v1-ingest-check-l4szv           Container image "locustio/locust:2.48.0" already present on machine and can be accessed by the pod
+9m15s       Normal    Scheduled           pod/locust-cache-v1-ingest-check-l4szv           Successfully assigned ai-high-load/locust-cache-v1-ingest-check-l4szv to ai-high-load-control-plane
+9m14s       Normal    Started             pod/locust-cache-v1-ingest-check-l4szv           Container started
+9m14s       Normal    Created             pod/locust-cache-v1-ingest-check-l4szv           Container created
+7m38s       Normal    Completed           job/locust-cache-v1-ingest-check                 Job completed

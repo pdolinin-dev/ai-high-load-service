@@ -1,0 +1,6 @@
+﻿NAME                                    READY   STATUS    RESTARTS   AGE   IP            NODE                  NOMINATED NODE   READINESS GATES
+ai-high-load-service-6cbf5dc89d-4sqp4   1/1     Running   0          23m   10.244.1.22   ai-high-load-worker   <none>           <none>
+ai-high-load-service-6cbf5dc89d-hhjq2   1/1     Running   0          22m   10.244.1.23   ai-high-load-worker   <none>           <none>
+ai-high-load-service-6cbf5dc89d-jzc44   1/1     Running   0          23m   10.244.1.20   ai-high-load-worker   <none>           <none>
+ai-high-load-service-6cbf5dc89d-ljcnh   1/1     Running   0          23m   10.244.1.19   ai-high-load-worker   <none>           <none>
+ai-high-load-service-6cbf5dc89d-pxrsv   1/1     Running   0          23m   10.244.1.21   ai-high-load-worker   <none>           <none>

@@ -1,0 +1,15 @@
+﻿{
+    "average_ms":  18.473186287196945,
+    "duration_seconds":  67.06488871574402,
+    "failures":  0,
+    "fixture_prefix":  "cab-da28ffb47eed",
+    "mode":  "cache",
+    "p50_ms":  7,
+    "p95_ms":  66,
+    "p99_ms":  220,
+    "requests":  33319,
+    "rps":  496.81734567879926,
+    "server_count":  34099,
+    "server_sum_seconds":  79.0738610609997,
+    "server_average_ms":  2.3189495604269834
+}

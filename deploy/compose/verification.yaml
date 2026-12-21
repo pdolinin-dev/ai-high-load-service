@@ -1,0 +1,14 @@
+services:
+  redis:
+    image: redis:7.4-alpine
+    command: [redis-server, --save, "", --appendonly, "no"]
+    ports:
+      - "127.0.0.1:16379:6379"
+  service:
+    image: ${AI_SERVICE_TEST_IMAGE:-ai-high-load-service:recovery-v1}
+    environment:
+      HTTP_ADDRESS: ":8080"
+      REDIS_ADDRESS: redis:6379
+      ANALYTICS_WORKERS: "8"
+    ports:
+      - "127.0.0.1:18080:8080"

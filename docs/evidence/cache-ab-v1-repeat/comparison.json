@@ -1,0 +1,81 @@
+﻿{
+    "server_improvement_percent":  38.776475733823915,
+    "client_recomputed_average_ms":  12.958571303001813695137741662,
+    "users":  100,
+    "server_recomputed_average_ms":  1.7710017309897916,
+    "client_improvement_percent":  7.5917886900133455363367946400,
+    "target_rps":  500,
+    "client_goal_20_percent":  false,
+    "server_cached_average_ms":  1.0842696745269336,
+    "order":  [
+                  "cache",
+                  "recompute",
+                  "recompute",
+                  "cache"
+              ],
+    "fixture_prefix":  "cab-2ec62959621c",
+    "replicas":  2,
+    "client_cached_average_ms":  11.974783952433206981693431961,
+    "trials":  [
+                   {
+                       "average_ms":  12.371538996339972,
+                       "duration_seconds":  67.08836627006531,
+                       "failures":  0,
+                       "fixture_prefix":  "cab-2ec62959621c",
+                       "mode":  "cache",
+                       "p50_ms":  12,
+                       "p95_ms":  20,
+                       "p99_ms":  30,
+                       "requests":  33592,
+                       "rps":  500.71274451333124,
+                       "server_count":  34350,
+                       "server_sum_seconds":  36.59949725199975,
+                       "server_average_ms":  1.0654875473653493
+                   },
+                   {
+                       "average_ms":  11.96043213872729,
+                       "duration_seconds":  67.05000019073486,
+                       "failures":  0,
+                       "fixture_prefix":  "cab-2ec62959621c",
+                       "mode":  "recompute",
+                       "p50_ms":  11,
+                       "p95_ms":  26,
+                       "p99_ms":  36,
+                       "requests":  33591,
+                       "rps":  500.98433861960956,
+                       "server_count":  34350,
+                       "server_sum_seconds":  53.875721830999709,
+                       "server_average_ms":  1.5684344055603991
+                   },
+                   {
+                       "average_ms":  13.956443108571621,
+                       "duration_seconds":  67.08328914642334,
+                       "failures":  0,
+                       "fixture_prefix":  "cab-2ec62959621c",
+                       "mode":  "recompute",
+                       "p50_ms":  13,
+                       "p95_ms":  25,
+                       "p99_ms":  34,
+                       "requests":  33600,
+                       "rps":  500.8698951338083,
+                       "server_count":  34350,
+                       "server_sum_seconds":  67.792097087998968,
+                       "server_average_ms":  1.9735690564191841
+                   },
+                   {
+                       "average_ms":  11.578087954727577,
+                       "duration_seconds":  67.07872891426086,
+                       "failures":  0,
+                       "fixture_prefix":  "cab-2ec62959621c",
+                       "mode":  "cache",
+                       "p50_ms":  10,
+                       "p95_ms":  22,
+                       "p99_ms":  31,
+                       "requests":  33597,
+                       "rps":  500.8592223466732,
+                       "server_count":  34350,
+                       "server_sum_seconds":  37.889829388000578,
+                       "server_average_ms":  1.1030518016885176
+                   }
+               ]
+}

@@ -18,10 +18,16 @@ type Metrics struct {
 	queueDepth        prometheus.Gauge
 	cacheRequests     *prometheus.CounterVec
 	processingSeconds prometheus.Histogram
+	readSeconds       *prometheus.HistogramVec
 }
 
 func NewMetrics(registerer prometheus.Registerer) *Metrics {
 	metrics := &Metrics{
+		readSeconds: prometheus.NewHistogramVec(prometheus.HistogramOpts{
+			Name:    "analysis_read_duration_seconds",
+			Help:    "Время HTTP-чтения аналитики по режимам использования кэша.",
+			Buckets: prometheus.ExponentialBuckets(0.00001, 2, 20),
+		}, []string{"mode"}),
 		httpRequests: prometheus.NewCounterVec(prometheus.CounterOpts{
 			Name: "http_requests_total",
 			Help: "Общее количество HTTP-запросов.",
@@ -67,6 +73,7 @@ func NewMetrics(registerer prometheus.Registerer) *Metrics {
 		metrics.queueDepth,
 		metrics.cacheRequests,
 		metrics.processingSeconds,
+		metrics.readSeconds,
 	)
 	return metrics
 }
@@ -85,6 +92,12 @@ func (m *Metrics) RecordProcessed(cpuAnomaly, rpsAnomaly bool, duration time.Dur
 }
 
 func (m *Metrics) RecordAnalyticsError() { m.analyticsErrors.Inc() }
+
+func (m *Metrics) RecordAnalysisRead(mode string, duration time.Duration) {
+	m.readSeconds.WithLabelValues(mode).Observe(duration.Seconds())
+}
+
+func (m *Metrics) RecordCacheBypass() { m.cacheRequests.WithLabelValues("bypass").Inc() }
 
 func (m *Metrics) RecordCache(hit bool) {
 	result := "miss"

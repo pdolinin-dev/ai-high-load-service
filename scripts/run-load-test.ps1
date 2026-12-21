@@ -2,7 +2,8 @@ param(
     [Parameter(Mandatory = $true)][string]$Name,
     [ValidateRange(1, 2000)][int]$Users = 210,
     [string]$Duration = '5m20s',
-    [int]$Processes = 2
+    [int]$Processes = 2,
+    [string]$HostHeader = 'ai-service.local'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -11,6 +12,7 @@ $jobJson = kubectl create --dry-run=client -f $manifest -o json
 if ($LASTEXITCODE -ne 0) { throw 'Unable to render the Job.' }
 $job = $jobJson | ConvertFrom-Json
 $job.metadata.name = $Name
+$job.spec.template.spec.containers[0].env = @(@{name='TARGET_HOST_HEADER'; value=$HostHeader})
 
 # Для каждого прогона создаётся новый Job; прежние результаты сохраняются.
 $job.spec.template.spec.containers[0].args = @(

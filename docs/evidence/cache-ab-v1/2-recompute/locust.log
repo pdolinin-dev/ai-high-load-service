@@ -1,0 +1,47 @@
+﻿[2026-12-21 11:48:02,920] cache-ab-v1-2-recompute-7gzt4/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-21 11:48:02,970] cache-ab-v1-2-recompute-7gzt4/INFO/locust.runners: cache-ab-v1-2-recompute-7gzt4_c386bdfcbe8544fa8019e848e8cf1560 (index 0) reported as ready. 1 workers connected.
+[2026-12-21 11:48:02,971] cache-ab-v1-2-recompute-7gzt4/INFO/locust.runners: cache-ab-v1-2-recompute-7gzt4_614f71afd1ab4b0aa6617e4e3d867a9e (index 1) reported as ready. 2 workers connected.
+[2026-12-21 11:48:02,974] cache-ab-v1-2-recompute-7gzt4/INFO/locust.runners: cache-ab-v1-2-recompute-7gzt4_0f034ba9147a445e98ebf297a36d407f (index 2) reported as ready. 3 workers connected.
+[2026-12-21 11:48:02,974] cache-ab-v1-2-recompute-7gzt4/INFO/locust.runners: cache-ab-v1-2-recompute-7gzt4_2cb8b80ab3b940b2bfe2c76e65c93ad4 (index 3) reported as ready. 4 workers connected.
+[2026-12-21 11:48:03,963] cache-ab-v1-2-recompute-7gzt4/INFO/locust.main: Run time limit set to 70 seconds
+[2026-12-21 11:48:03,964] cache-ab-v1-2-recompute-7gzt4/INFO/locust.runners: Sending spawn jobs of 100 users at 25.00 spawn rate to 4 ready workers
+[2026-12-21 11:48:06,987] cache-ab-v1-2-recompute-7gzt4/INFO/locust.runners: Resetting stats
+
+[2026-12-21 11:48:06,988] cache-ab-v1-2-recompute-7gzt4/INFO/locust.runners: All users spawned: {"CacheReadUser": 100} (100 total users)
+[2026-12-21 11:48:06,994] cache-ab-v1-2-recompute-7gzt4/INFO/locust.runners: Resetting stats
+
+[2026-12-21 11:48:06,995] cache-ab-v1-2-recompute-7gzt4/INFO/locust.runners: Resetting stats
+
+[2026-12-21 11:48:06,996] cache-ab-v1-2-recompute-7gzt4/INFO/locust.runners: Resetting stats
+
+[2026-12-21 11:48:06,997] cache-ab-v1-2-recompute-7gzt4/INFO/locust.runners: Resetting stats
+
+[2026-12-21 11:49:13,955] cache-ab-v1-2-recompute-7gzt4/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-21 11:49:13,956] cache-ab-v1-2-recompute-7gzt4/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-21 11:49:13,956] cache-ab-v1-2-recompute-7gzt4/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-21 11:49:13,956] cache-ab-v1-2-recompute-7gzt4/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-21 11:49:13,956] cache-ab-v1-2-recompute-7gzt4/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-21 11:49:14,025] cache-ab-v1-2-recompute-7gzt4/INFO/locust.main: Shutting down (exit code 0)
+[2026-12-21 11:49:14,025] cache-ab-v1-2-recompute-7gzt4/INFO/locust.runners: Worker 'cache-ab-v1-2-recompute-7gzt4_0f034ba9147a445e98ebf297a36d407f' (index 2) quit. 0 workers ready.
+[2026-12-21 11:49:14,029] cache-ab-v1-2-recompute-7gzt4/INFO/locust.main: Shutting down (exit code 0)
+[2026-12-21 11:49:14,029] cache-ab-v1-2-recompute-7gzt4/INFO/locust.main: Shutting down (exit code 0)
+[2026-12-21 11:49:14,030] cache-ab-v1-2-recompute-7gzt4/INFO/locust.runners: Worker 'cache-ab-v1-2-recompute-7gzt4_2cb8b80ab3b940b2bfe2c76e65c93ad4' (index 3) quit. 0 workers ready.
+[2026-12-21 11:49:14,030] cache-ab-v1-2-recompute-7gzt4/INFO/locust.runners: Worker 'cache-ab-v1-2-recompute-7gzt4_c386bdfcbe8544fa8019e848e8cf1560' (index 0) quit. 0 workers ready.
+[2026-12-21 11:49:14,032] cache-ab-v1-2-recompute-7gzt4/INFO/locust.main: Shutting down (exit code 0)
+[2026-12-21 11:49:14,032] cache-ab-v1-2-recompute-7gzt4/INFO/locust.runners: Worker 'cache-ab-v1-2-recompute-7gzt4_614f71afd1ab4b0aa6617e4e3d867a9e' (index 1) quit. 0 workers ready.
+[2026-12-21 11:49:14,032] cache-ab-v1-2-recompute-7gzt4/INFO/locust.runners: The last worker quit, stopping test.
+[2026-12-21 11:49:14,958] cache-ab-v1-2-recompute-7gzt4/INFO/locust.main: Shutting down (exit code 0)
+RESULT_JSON={"average_ms": 15.295355124898046, "duration_seconds": 67.043048620224, "failures": 0, "fixture_prefix": "cab-da28ffb47eed", "mode": "recompute", "p50_ms": 13, "p95_ms": 30, "p99_ms": 40, "requests": 33587, "rps": 500.97662160709456}
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      GET analysis (recompute)                                                       33587     0(0.00%) |     15       3      75     13 |  500.98        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     33587     0(0.00%) |     15       3      75     13 |  500.98        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      GET analysis (recompute)                                                               13     16     18     19     25     30     36     40     56     70     75  33587
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             13     16     18     19     25     30     36     40     56     70     75  33587
+

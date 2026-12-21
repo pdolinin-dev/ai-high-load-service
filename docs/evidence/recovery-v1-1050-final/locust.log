@@ -1,0 +1,47 @@
+﻿[2026-12-21 11:13:04,742] locust-recovery-v1-1050-final-58d72/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-21 11:13:04,793] locust-recovery-v1-1050-final-58d72/INFO/locust.runners: locust-recovery-v1-1050-final-58d72_4cb0b6b5dbef441fa7c3be15d328e737 (index 0) reported as ready. 1 workers connected.
+[2026-12-21 11:13:04,795] locust-recovery-v1-1050-final-58d72/INFO/locust.runners: locust-recovery-v1-1050-final-58d72_8f05ea6d326b42e6a055a39fcc334e64 (index 1) reported as ready. 2 workers connected.
+[2026-12-21 11:13:04,798] locust-recovery-v1-1050-final-58d72/INFO/locust.runners: locust-recovery-v1-1050-final-58d72_13af9c764f074353944a5433c3240d3f (index 2) reported as ready. 3 workers connected.
+[2026-12-21 11:13:04,800] locust-recovery-v1-1050-final-58d72/INFO/locust.runners: locust-recovery-v1-1050-final-58d72_a2b48ff8937846f9b1c26d48392e4d50 (index 3) reported as ready. 4 workers connected.
+[2026-12-21 11:13:05,786] locust-recovery-v1-1050-final-58d72/INFO/locust.main: Run time limit set to 320 seconds
+[2026-12-21 11:13:05,786] locust-recovery-v1-1050-final-58d72/INFO/locust.runners: Sending spawn jobs of 210 users at 25.00 spawn rate to 4 ready workers
+[2026-12-21 11:13:13,833] locust-recovery-v1-1050-final-58d72/INFO/locust.runners: Resetting stats
+
+[2026-12-21 11:13:13,835] locust-recovery-v1-1050-final-58d72/INFO/locust.runners: All users spawned: {"MetricsUser": 210} (210 total users)
+[2026-12-21 11:13:13,850] locust-recovery-v1-1050-final-58d72/INFO/locust.runners: Resetting stats
+
+[2026-12-21 11:13:13,850] locust-recovery-v1-1050-final-58d72/INFO/locust.runners: Resetting stats
+
+[2026-12-21 11:13:13,852] locust-recovery-v1-1050-final-58d72/INFO/locust.runners: Resetting stats
+
+[2026-12-21 11:13:13,856] locust-recovery-v1-1050-final-58d72/INFO/locust.runners: Resetting stats
+
+[2026-12-21 11:18:25,768] locust-recovery-v1-1050-final-58d72/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-21 11:18:25,769] locust-recovery-v1-1050-final-58d72/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-21 11:18:25,770] locust-recovery-v1-1050-final-58d72/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-21 11:18:25,770] locust-recovery-v1-1050-final-58d72/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-21 11:18:25,770] locust-recovery-v1-1050-final-58d72/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-21 11:18:25,940] locust-recovery-v1-1050-final-58d72/INFO/locust.main: Shutting down (exit code 0)
+[2026-12-21 11:18:25,942] locust-recovery-v1-1050-final-58d72/INFO/locust.main: Shutting down (exit code 0)
+[2026-12-21 11:18:25,949] locust-recovery-v1-1050-final-58d72/INFO/locust.main: Shutting down (exit code 0)
+[2026-12-21 11:18:25,955] locust-recovery-v1-1050-final-58d72/INFO/locust.runners: Worker 'locust-recovery-v1-1050-final-58d72_a2b48ff8937846f9b1c26d48392e4d50' (index 3) quit. 0 workers ready.
+[2026-12-21 11:18:25,957] locust-recovery-v1-1050-final-58d72/INFO/locust.runners: Worker 'locust-recovery-v1-1050-final-58d72_13af9c764f074353944a5433c3240d3f' (index 2) quit. 0 workers ready.
+[2026-12-21 11:18:25,958] locust-recovery-v1-1050-final-58d72/INFO/locust.runners: Worker 'locust-recovery-v1-1050-final-58d72_4cb0b6b5dbef441fa7c3be15d328e737' (index 0) quit. 0 workers ready.
+[2026-12-21 11:18:25,958] locust-recovery-v1-1050-final-58d72/INFO/locust.main: Shutting down (exit code 0)
+[2026-12-21 11:18:25,967] locust-recovery-v1-1050-final-58d72/INFO/locust.runners: Worker 'locust-recovery-v1-1050-final-58d72_8f05ea6d326b42e6a055a39fcc334e64' (index 1) quit. 0 workers ready.
+[2026-12-21 11:18:25,967] locust-recovery-v1-1050-final-58d72/INFO/locust.runners: The last worker quit, stopping test.
+RESULT_JSON={"average_ms": 32.180949882645905, "duration_seconds": 315.0858201980591, "failures": 0, "latency_pass": true, "p50_ms": 29, "p95_goal_pass": false, "p95_ms": 61, "p99_ms": 84, "reliability_pass": true, "requests": 329616, "rps": 1046.114991124664, "throughput_pass": true}
+[2026-12-21 11:18:26,772] locust-recovery-v1-1050-final-58d72/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     POST /api/v1/metrics                                                          329616     0(0.00%) |     32       2     203     29 | 1046.11        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    329616     0(0.00%) |     32       2     203     29 | 1046.11        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     POST /api/v1/metrics                                                                   29     35     39     42     52     61     74     84    110    150    200 329616
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             29     35     39     42     52     61     74     84    110    150    200 329616
+

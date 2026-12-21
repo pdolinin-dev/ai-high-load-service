@@ -1,0 +1,2 @@
+﻿NAME                   REFERENCE                         TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+ai-high-load-service   Deployment/ai-high-load-service   cpu: 155%/70%   2         5         5          19h

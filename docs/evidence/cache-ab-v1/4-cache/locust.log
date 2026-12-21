@@ -1,0 +1,47 @@
+﻿[2026-12-21 11:50:41,865] cache-ab-v1-4-cache-t2whr/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-21 11:50:41,912] cache-ab-v1-4-cache-t2whr/INFO/locust.runners: cache-ab-v1-4-cache-t2whr_9c17137a6d8649e1bc3b2838ca1b8d82 (index 0) reported as ready. 1 workers connected.
+[2026-12-21 11:50:41,916] cache-ab-v1-4-cache-t2whr/INFO/locust.runners: cache-ab-v1-4-cache-t2whr_fe3f555c00924b188b32140d255143d1 (index 1) reported as ready. 2 workers connected.
+[2026-12-21 11:50:41,916] cache-ab-v1-4-cache-t2whr/INFO/locust.runners: cache-ab-v1-4-cache-t2whr_f5c9733f28d74ebe8156d308cf73d198 (index 2) reported as ready. 3 workers connected.
+[2026-12-21 11:50:41,917] cache-ab-v1-4-cache-t2whr/INFO/locust.runners: cache-ab-v1-4-cache-t2whr_12e3a66c6a754c87a599c342bf9608cb (index 3) reported as ready. 4 workers connected.
+[2026-12-21 11:50:42,908] cache-ab-v1-4-cache-t2whr/INFO/locust.main: Run time limit set to 70 seconds
+[2026-12-21 11:50:42,909] cache-ab-v1-4-cache-t2whr/INFO/locust.runners: Sending spawn jobs of 100 users at 25.00 spawn rate to 4 ready workers
+[2026-12-21 11:50:45,967] cache-ab-v1-4-cache-t2whr/INFO/locust.runners: Resetting stats
+
+[2026-12-21 11:50:45,968] cache-ab-v1-4-cache-t2whr/INFO/locust.runners: All users spawned: {"CacheReadUser": 100} (100 total users)
+[2026-12-21 11:50:45,970] cache-ab-v1-4-cache-t2whr/INFO/locust.runners: Resetting stats
+
+[2026-12-21 11:50:45,973] cache-ab-v1-4-cache-t2whr/INFO/locust.runners: Resetting stats
+
+[2026-12-21 11:50:45,976] cache-ab-v1-4-cache-t2whr/INFO/locust.runners: Resetting stats
+
+[2026-12-21 11:50:45,979] cache-ab-v1-4-cache-t2whr/INFO/locust.runners: Resetting stats
+
+[2026-12-21 11:51:52,905] cache-ab-v1-4-cache-t2whr/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-21 11:51:52,906] cache-ab-v1-4-cache-t2whr/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-21 11:51:52,906] cache-ab-v1-4-cache-t2whr/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-21 11:51:52,906] cache-ab-v1-4-cache-t2whr/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-21 11:51:52,906] cache-ab-v1-4-cache-t2whr/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-21 11:51:53,010] cache-ab-v1-4-cache-t2whr/INFO/locust.main: Shutting down (exit code 0)
+[2026-12-21 11:51:53,010] cache-ab-v1-4-cache-t2whr/INFO/locust.runners: Worker 'cache-ab-v1-4-cache-t2whr_fe3f555c00924b188b32140d255143d1' (index 1) quit. 0 workers ready.
+[2026-12-21 11:51:53,011] cache-ab-v1-4-cache-t2whr/INFO/locust.main: Shutting down (exit code 0)
+[2026-12-21 11:51:53,012] cache-ab-v1-4-cache-t2whr/INFO/locust.runners: Worker 'cache-ab-v1-4-cache-t2whr_9c17137a6d8649e1bc3b2838ca1b8d82' (index 0) quit. 0 workers ready.
+[2026-12-21 11:51:53,013] cache-ab-v1-4-cache-t2whr/INFO/locust.main: Shutting down (exit code 0)
+[2026-12-21 11:51:53,014] cache-ab-v1-4-cache-t2whr/INFO/locust.runners: Worker 'cache-ab-v1-4-cache-t2whr_12e3a66c6a754c87a599c342bf9608cb' (index 3) quit. 0 workers ready.
+[2026-12-21 11:51:53,014] cache-ab-v1-4-cache-t2whr/INFO/locust.main: Shutting down (exit code 0)
+[2026-12-21 11:51:53,014] cache-ab-v1-4-cache-t2whr/INFO/locust.runners: Worker 'cache-ab-v1-4-cache-t2whr_f5c9733f28d74ebe8156d308cf73d198' (index 2) quit. 0 workers ready.
+[2026-12-21 11:51:53,015] cache-ab-v1-4-cache-t2whr/INFO/locust.runners: The last worker quit, stopping test.
+[2026-12-21 11:51:53,908] cache-ab-v1-4-cache-t2whr/INFO/locust.main: Shutting down (exit code 0)
+RESULT_JSON={"average_ms": 8.770476550245647, "duration_seconds": 67.04452896118164, "failures": 0, "fixture_prefix": "cab-da28ffb47eed", "mode": "cache", "p50_ms": 8, "p95_ms": 20, "p99_ms": 33, "requests": 33514, "rps": 499.8767314690867}
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      GET analysis (cache)                                                           33514     0(0.00%) |      8       0      48      8 |  499.88        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     33514     0(0.00%) |      8       0      48      8 |  499.88        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      GET analysis (cache)                                                                    8      9     10     11     15     20     28     33     42     46     48  33514
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                              8      9     10     11     15     20     28     33     42     46     48  33514
+

@@ -1,0 +1,47 @@
+﻿[2026-12-21 12:01:32,939] locust-cache-v1-ingest-check-l4szv/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-21 12:01:32,988] locust-cache-v1-ingest-check-l4szv/INFO/locust.runners: locust-cache-v1-ingest-check-l4szv_aad2db06511e4a6d90295e144d53e8ff (index 0) reported as ready. 1 workers connected.
+[2026-12-21 12:01:32,990] locust-cache-v1-ingest-check-l4szv/INFO/locust.runners: locust-cache-v1-ingest-check-l4szv_d0bee63bfa0d447aa1f6dc8ec7aa52d9 (index 1) reported as ready. 2 workers connected.
+[2026-12-21 12:01:32,993] locust-cache-v1-ingest-check-l4szv/INFO/locust.runners: locust-cache-v1-ingest-check-l4szv_e7d90c8b991749c89499521b23b7a6a9 (index 2) reported as ready. 3 workers connected.
+[2026-12-21 12:01:32,993] locust-cache-v1-ingest-check-l4szv/INFO/locust.runners: locust-cache-v1-ingest-check-l4szv_f3e6be3c949c4a218818cf235793561a (index 3) reported as ready. 4 workers connected.
+[2026-12-21 12:01:33,981] locust-cache-v1-ingest-check-l4szv/INFO/locust.main: Run time limit set to 90 seconds
+[2026-12-21 12:01:33,981] locust-cache-v1-ingest-check-l4szv/INFO/locust.runners: Sending spawn jobs of 210 users at 25.00 spawn rate to 4 ready workers
+[2026-12-21 12:01:42,068] locust-cache-v1-ingest-check-l4szv/INFO/locust.runners: Resetting stats
+
+[2026-12-21 12:01:42,070] locust-cache-v1-ingest-check-l4szv/INFO/locust.runners: All users spawned: {"MetricsUser": 210} (210 total users)
+[2026-12-21 12:01:42,079] locust-cache-v1-ingest-check-l4szv/INFO/locust.runners: Resetting stats
+
+[2026-12-21 12:01:42,085] locust-cache-v1-ingest-check-l4szv/INFO/locust.runners: Resetting stats
+
+[2026-12-21 12:01:42,087] locust-cache-v1-ingest-check-l4szv/INFO/locust.runners: Resetting stats
+
+[2026-12-21 12:01:42,135] locust-cache-v1-ingest-check-l4szv/INFO/locust.runners: Resetting stats
+
+[2026-12-21 12:03:03,974] locust-cache-v1-ingest-check-l4szv/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-21 12:03:03,977] locust-cache-v1-ingest-check-l4szv/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-21 12:03:03,977] locust-cache-v1-ingest-check-l4szv/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-21 12:03:03,977] locust-cache-v1-ingest-check-l4szv/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-21 12:03:03,977] locust-cache-v1-ingest-check-l4szv/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-21 12:03:04,117] locust-cache-v1-ingest-check-l4szv/INFO/locust.main: Shutting down (exit code 0)
+[2026-12-21 12:03:04,117] locust-cache-v1-ingest-check-l4szv/INFO/locust.runners: Worker 'locust-cache-v1-ingest-check-l4szv_e7d90c8b991749c89499521b23b7a6a9' (index 2) quit. 0 workers ready.
+[2026-12-21 12:03:04,122] locust-cache-v1-ingest-check-l4szv/INFO/locust.main: Shutting down (exit code 0)
+[2026-12-21 12:03:04,122] locust-cache-v1-ingest-check-l4szv/INFO/locust.runners: Worker 'locust-cache-v1-ingest-check-l4szv_aad2db06511e4a6d90295e144d53e8ff' (index 0) quit. 0 workers ready.
+[2026-12-21 12:03:04,124] locust-cache-v1-ingest-check-l4szv/INFO/locust.main: Shutting down (exit code 0)
+[2026-12-21 12:03:04,124] locust-cache-v1-ingest-check-l4szv/INFO/locust.runners: Worker 'locust-cache-v1-ingest-check-l4szv_f3e6be3c949c4a218818cf235793561a' (index 3) quit. 0 workers ready.
+[2026-12-21 12:03:04,129] locust-cache-v1-ingest-check-l4szv/INFO/locust.main: Shutting down (exit code 0)
+[2026-12-21 12:03:04,130] locust-cache-v1-ingest-check-l4szv/INFO/locust.runners: Worker 'locust-cache-v1-ingest-check-l4szv_d0bee63bfa0d447aa1f6dc8ec7aa52d9' (index 1) quit. 0 workers ready.
+[2026-12-21 12:03:04,130] locust-cache-v1-ingest-check-l4szv/INFO/locust.runners: The last worker quit, stopping test.
+[2026-12-21 12:03:04,980] locust-cache-v1-ingest-check-l4szv/INFO/locust.main: Shutting down (exit code 0)
+RESULT_JSON={"average_ms": 34.55805771556147, "duration_seconds": 85.11439752578735, "failures": 0, "latency_pass": true, "p50_ms": 34, "p95_goal_pass": false, "p95_ms": 58, "p99_ms": 73, "reliability_pass": true, "requests": 86795, "rps": 1019.745219646341, "throughput_pass": true}
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     POST /api/v1/metrics                                                           86795     0(0.00%) |     34       1     109     34 | 1019.75        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     86795     0(0.00%) |     34       1     109     34 | 1019.75        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     POST /api/v1/metrics                                                                   34     39     42     45     52     58     67     73     90     99    109  86795
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             34     39     42     45     52     58     67     73     90     99    109  86795
+

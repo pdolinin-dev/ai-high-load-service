@@ -75,27 +75,51 @@ func (h *Handler) ingest(writer http.ResponseWriter, request *http.Request) {
 }
 
 func (h *Handler) latest(writer http.ResponseWriter, request *http.Request) {
+	cacheMode := request.URL.Query().Get("cache")
+	if cacheMode != "" && cacheMode != "on" && cacheMode != "off" {
+		writeError(writer, http.StatusBadRequest, "cache must be on or off")
+		return
+	}
+	mode := "cache"
+	if cacheMode == "off" {
+		mode = "recompute"
+	}
+	started := time.Now()
+	defer func() { h.metrics.RecordAnalysisRead(mode, time.Since(started)) }()
 	deviceID := request.PathValue("deviceID")
 	if err := (model.Metric{DeviceID: deviceID, Timestamp: time.Now(), CPU: 0, RPS: 0}).Validate(); err != nil {
 		writeError(writer, http.StatusBadRequest, "invalid device_id")
 		return
 	}
 
-	analysis, err := h.repo.GetLatest(request.Context(), deviceID)
+	var analysis model.Analysis
+	var err error
+	if cacheMode == "off" {
+		h.metrics.RecordCacheBypass()
+		analysis, err = h.processor.RecomputeLatest(request.Context(), deviceID)
+	} else {
+		analysis, err = h.repo.GetLatest(request.Context(), deviceID)
+	}
 	if errors.Is(err, storage.ErrNotFound) {
-		h.metrics.RecordCache(false)
+		if cacheMode != "off" {
+			h.metrics.RecordCache(false)
+		}
 		writeError(writer, http.StatusNotFound, "analysis not found")
 		return
 	}
 	if err != nil {
-		h.metrics.RecordCache(false)
+		if cacheMode != "off" {
+			h.metrics.RecordCache(false)
+		}
 		h.logger.Error("не удалось прочитать результат из кэша", "error", err, "device_id", deviceID)
-		writeError(writer, http.StatusServiceUnavailable, "cache is unavailable")
+		writeError(writer, http.StatusServiceUnavailable, "analysis storage is unavailable")
 		return
 	}
 
-	h.metrics.RecordCache(true)
-	analysis.CacheHit = true
+	if cacheMode != "off" {
+		h.metrics.RecordCache(true)
+		analysis.CacheHit = true
+	}
 	writeJSON(writer, http.StatusOK, analysis)
 }
 

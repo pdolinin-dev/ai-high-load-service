@@ -1,0 +1,47 @@
+﻿[2026-12-21 11:56:27,726] cache-ab-v1-repeat-2-recompute-grfzx/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-21 11:56:27,773] cache-ab-v1-repeat-2-recompute-grfzx/INFO/locust.runners: cache-ab-v1-repeat-2-recompute-grfzx_b161ac4cfb8241c7b7cf01c1c074414a (index 0) reported as ready. 1 workers connected.
+[2026-12-21 11:56:27,775] cache-ab-v1-repeat-2-recompute-grfzx/INFO/locust.runners: cache-ab-v1-repeat-2-recompute-grfzx_236f9631c4424990954eb7f46bb89235 (index 1) reported as ready. 2 workers connected.
+[2026-12-21 11:56:27,779] cache-ab-v1-repeat-2-recompute-grfzx/INFO/locust.runners: cache-ab-v1-repeat-2-recompute-grfzx_5896b2f729ce4323870dc4de320eaa26 (index 2) reported as ready. 3 workers connected.
+[2026-12-21 11:56:27,780] cache-ab-v1-repeat-2-recompute-grfzx/INFO/locust.runners: cache-ab-v1-repeat-2-recompute-grfzx_275a10d5ecc2432a9b5ef1d06dd28dc2 (index 3) reported as ready. 4 workers connected.
+[2026-12-21 11:56:28,769] cache-ab-v1-repeat-2-recompute-grfzx/INFO/locust.main: Run time limit set to 70 seconds
+[2026-12-21 11:56:28,770] cache-ab-v1-repeat-2-recompute-grfzx/INFO/locust.runners: Sending spawn jobs of 100 users at 25.00 spawn rate to 4 ready workers
+[2026-12-21 11:56:31,798] cache-ab-v1-repeat-2-recompute-grfzx/INFO/locust.runners: Resetting stats
+
+[2026-12-21 11:56:31,800] cache-ab-v1-repeat-2-recompute-grfzx/INFO/locust.runners: All users spawned: {"CacheReadUser": 100} (100 total users)
+[2026-12-21 11:56:31,808] cache-ab-v1-repeat-2-recompute-grfzx/INFO/locust.runners: Resetting stats
+
+[2026-12-21 11:56:31,808] cache-ab-v1-repeat-2-recompute-grfzx/INFO/locust.runners: Resetting stats
+
+[2026-12-21 11:56:31,810] cache-ab-v1-repeat-2-recompute-grfzx/INFO/locust.runners: Resetting stats
+
+[2026-12-21 11:56:31,816] cache-ab-v1-repeat-2-recompute-grfzx/INFO/locust.runners: Resetting stats
+
+[2026-12-21 11:57:38,764] cache-ab-v1-repeat-2-recompute-grfzx/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-21 11:57:38,765] cache-ab-v1-repeat-2-recompute-grfzx/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-21 11:57:38,765] cache-ab-v1-repeat-2-recompute-grfzx/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-21 11:57:38,765] cache-ab-v1-repeat-2-recompute-grfzx/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-21 11:57:38,765] cache-ab-v1-repeat-2-recompute-grfzx/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-21 11:57:38,846] cache-ab-v1-repeat-2-recompute-grfzx/INFO/locust.main: Shutting down (exit code 0)
+[2026-12-21 11:57:38,847] cache-ab-v1-repeat-2-recompute-grfzx/INFO/locust.runners: Worker 'cache-ab-v1-repeat-2-recompute-grfzx_236f9631c4424990954eb7f46bb89235' (index 1) quit. 0 workers ready.
+[2026-12-21 11:57:38,848] cache-ab-v1-repeat-2-recompute-grfzx/INFO/locust.main: Shutting down (exit code 0)
+[2026-12-21 11:57:38,848] cache-ab-v1-repeat-2-recompute-grfzx/INFO/locust.runners: Worker 'cache-ab-v1-repeat-2-recompute-grfzx_275a10d5ecc2432a9b5ef1d06dd28dc2' (index 3) quit. 0 workers ready.
+[2026-12-21 11:57:38,848] cache-ab-v1-repeat-2-recompute-grfzx/INFO/locust.main: Shutting down (exit code 0)
+[2026-12-21 11:57:38,849] cache-ab-v1-repeat-2-recompute-grfzx/INFO/locust.runners: Worker 'cache-ab-v1-repeat-2-recompute-grfzx_b161ac4cfb8241c7b7cf01c1c074414a' (index 0) quit. 0 workers ready.
+[2026-12-21 11:57:38,850] cache-ab-v1-repeat-2-recompute-grfzx/INFO/locust.main: Shutting down (exit code 0)
+[2026-12-21 11:57:38,851] cache-ab-v1-repeat-2-recompute-grfzx/INFO/locust.runners: Worker 'cache-ab-v1-repeat-2-recompute-grfzx_5896b2f729ce4323870dc4de320eaa26' (index 2) quit. 0 workers ready.
+[2026-12-21 11:57:38,851] cache-ab-v1-repeat-2-recompute-grfzx/INFO/locust.runners: The last worker quit, stopping test.
+RESULT_JSON={"average_ms": 11.96043213872729, "duration_seconds": 67.05000019073486, "failures": 0, "fixture_prefix": "cab-2ec62959621c", "mode": "recompute", "p50_ms": 11, "p95_ms": 26, "p99_ms": 36, "requests": 33591, "rps": 500.98433861960956}
+[2026-12-21 11:57:39,767] cache-ab-v1-repeat-2-recompute-grfzx/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      GET analysis (recompute)                                                       33591     0(0.00%) |     11       1      63     11 |  500.98        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     33591     0(0.00%) |     11       1      63     11 |  500.98        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      GET analysis (recompute)                                                               11     13     14     15     20     26     32     36     59     63     63  33591
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             11     13     14     15     20     26     32     36     59     63     63  33591
+

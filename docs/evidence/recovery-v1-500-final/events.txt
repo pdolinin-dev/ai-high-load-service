@@ -1,0 +1,121 @@
+﻿LAST SEEN   TYPE      REASON                         OBJECT                                         MESSAGE
+166m        Normal    Completed                      job/locust-1050-rps-cpu2-warm                  Job completed
+165m        Normal    SuccessfulCreate               job/locust-final-1050-rps-cpu2                 Created pod: locust-final-1050-rps-cpu2-z2m7j
+165m        Normal    Scheduled                      pod/locust-final-1050-rps-cpu2-z2m7j           Successfully assigned ai-high-load/locust-final-1050-rps-cpu2-z2m7j to ai-high-load-control-plane
+165m        Normal    Started                        pod/locust-final-1050-rps-cpu2-z2m7j           Container started
+165m        Normal    Created                        pod/locust-final-1050-rps-cpu2-z2m7j           Container created
+165m        Normal    Pulled                         pod/locust-final-1050-rps-cpu2-z2m7j           Container image "locustio/locust:2.48.0" already present on machine and can be accessed by the pod
+160m        Normal    Completed                      job/locust-final-1050-rps-cpu2                 Job completed
+154m        Normal    SuccessfulRescale              horizontalpodautoscaler/ai-high-load-service   New size: 2; reason: All metrics below target
+154m        Normal    ScalingReplicaSet              deployment/ai-high-load-service                Scaled down replica set ai-high-load-service-6ffb4b9 from 5 to 2
+154m        Normal    Killing                        pod/ai-high-load-service-6ffb4b9-dhhxp         Stopping container service
+154m        Normal    SuccessfulDelete               replicaset/ai-high-load-service-6ffb4b9        Deleted pod: ai-high-load-service-6ffb4b9-c9x4g
+154m        Normal    SuccessfulDelete               replicaset/ai-high-load-service-6ffb4b9        Deleted pod: ai-high-load-service-6ffb4b9-dhhxp
+154m        Normal    Killing                        pod/ai-high-load-service-6ffb4b9-tw66s         Stopping container service
+154m        Normal    Killing                        pod/ai-high-load-service-6ffb4b9-c9x4g         Stopping container service
+154m        Normal    SuccessfulDelete               replicaset/ai-high-load-service-6ffb4b9        Deleted pod: ai-high-load-service-6ffb4b9-tw66s
+39m         Warning   FailedGetScale                 horizontalpodautoscaler/ai-high-load-service   Unauthorized
+39m         Warning   Unhealthy                      pod/redis-master-0                             Readiness probe failed: command timed out: "/bin/bash -ec /health/ping_readiness_local.sh 1" timed out after 2s
+11m         Normal    SuccessfulCreate               replicaset/ai-high-load-service-68dcf899f9     Created pod: ai-high-load-service-68dcf899f9-xlczc
+11m         Normal    ScalingReplicaSet              deployment/ai-high-load-service                Scaled up replica set ai-high-load-service-68dcf899f9 from 0 to 1
+11m         Normal    Created                        pod/ai-high-load-service-68dcf899f9-xlczc      Container created
+11m         Normal    Scheduled                      pod/ai-high-load-service-68dcf899f9-xlczc      Successfully assigned ai-high-load/ai-high-load-service-68dcf899f9-xlczc to ai-high-load-worker
+11m         Normal    Pulled                         pod/ai-high-load-service-68dcf899f9-xlczc      Container image "ai-high-load-service:recovery-v1" already present on machine and can be accessed by the pod
+11m         Normal    Started                        pod/ai-high-load-service-68dcf899f9-xlczc      Container started
+11m         Normal    Scheduled                      pod/ai-high-load-service-68dcf899f9-mnl6q      Successfully assigned ai-high-load/ai-high-load-service-68dcf899f9-mnl6q to ai-high-load-worker
+11m         Normal    SuccessfulDelete               replicaset/ai-high-load-service-6ffb4b9        Deleted pod: ai-high-load-service-6ffb4b9-tv94k
+11m         Normal    SuccessfulCreate               replicaset/ai-high-load-service-68dcf899f9     Created pod: ai-high-load-service-68dcf899f9-mnl6q
+11m         Normal    ScalingReplicaSet              deployment/ai-high-load-service                Scaled down replica set ai-high-load-service-6ffb4b9 from 2 to 1
+11m         Normal    ScalingReplicaSet              deployment/ai-high-load-service                Scaled up replica set ai-high-load-service-68dcf899f9 from 1 to 2
+11m         Normal    Killing                        pod/ai-high-load-service-6ffb4b9-tv94k         Stopping container service
+11m         Normal    Started                        pod/ai-high-load-service-68dcf899f9-mnl6q      Container started
+11m         Normal    Created                        pod/ai-high-load-service-68dcf899f9-mnl6q      Container created
+11m         Normal    Pulled                         pod/ai-high-load-service-68dcf899f9-mnl6q      Container image "ai-high-load-service:recovery-v1" already present on machine and can be accessed by the pod
+11m         Normal    SuccessfulDelete               replicaset/ai-high-load-service-6ffb4b9        Deleted pod: ai-high-load-service-6ffb4b9-m5jzg
+11m         Normal    Killing                        pod/ai-high-load-service-6ffb4b9-m5jzg         Stopping container service
+11m         Normal    ScalingReplicaSet              deployment/ai-high-load-service                Scaled down replica set ai-high-load-service-6ffb4b9 from 1 to 0
+11m         Normal    Scheduled                      pod/locust-recovery-v1-four-workers-v2rmd      Successfully assigned ai-high-load/locust-recovery-v1-four-workers-v2rmd to ai-high-load-control-plane
+11m         Normal    SuccessfulCreate               job/locust-recovery-v1-four-workers            Created pod: locust-recovery-v1-four-workers-v2rmd
+11m         Normal    Created                        pod/locust-recovery-v1-four-workers-v2rmd      Container created
+11m         Normal    Started                        pod/locust-recovery-v1-four-workers-v2rmd      Container started
+11m         Normal    Pulled                         pod/locust-recovery-v1-four-workers-v2rmd      Container image "locustio/locust:2.48.0" already present on machine and can be accessed by the pod
+10m         Normal    Pulled                         pod/ai-high-load-service-68dcf899f9-vkcxb      Container image "ai-high-load-service:recovery-v1" already present on machine and can be accessed by the pod
+10m         Normal    SuccessfulCreate               replicaset/ai-high-load-service-68dcf899f9     Created pod: ai-high-load-service-68dcf899f9-vkcxb
+10m         Normal    SuccessfulCreate               replicaset/ai-high-load-service-68dcf899f9     Created pod: ai-high-load-service-68dcf899f9-dzd9q
+10m         Normal    Scheduled                      pod/ai-high-load-service-68dcf899f9-dzd9q      Successfully assigned ai-high-load/ai-high-load-service-68dcf899f9-dzd9q to ai-high-load-worker
+10m         Normal    ScalingReplicaSet              deployment/ai-high-load-service                Scaled up replica set ai-high-load-service-68dcf899f9 from 2 to 4
+10m         Normal    Created                        pod/ai-high-load-service-68dcf899f9-dzd9q      Container created
+10m         Normal    Scheduled                      pod/ai-high-load-service-68dcf899f9-vkcxb      Successfully assigned ai-high-load/ai-high-load-service-68dcf899f9-vkcxb to ai-high-load-worker
+10m         Normal    Pulled                         pod/ai-high-load-service-68dcf899f9-dzd9q      Container image "ai-high-load-service:recovery-v1" already present on machine and can be accessed by the pod
+10m         Normal    Created                        pod/ai-high-load-service-68dcf899f9-vkcxb      Container created
+10m         Normal    Started                        pod/ai-high-load-service-68dcf899f9-vkcxb      Container started
+10m         Normal    Started                        pod/ai-high-load-service-68dcf899f9-dzd9q      Container started
+10m         Normal    SuccessfulCreate               replicaset/ai-high-load-service-68dcf899f9     Created pod: ai-high-load-service-68dcf899f9-2j7r5
+10m         Normal    ScalingReplicaSet              deployment/ai-high-load-service                Scaled up replica set ai-high-load-service-68dcf899f9 from 4 to 5
+10m         Normal    Pulled                         pod/ai-high-load-service-68dcf899f9-2j7r5      Container image "ai-high-load-service:recovery-v1" already present on machine and can be accessed by the pod
+10m         Normal    Scheduled                      pod/ai-high-load-service-68dcf899f9-2j7r5      Successfully assigned ai-high-load/ai-high-load-service-68dcf899f9-2j7r5 to ai-high-load-worker
+10m         Normal    Started                        pod/ai-high-load-service-68dcf899f9-2j7r5      Container started
+10m         Normal    Created                        pod/ai-high-load-service-68dcf899f9-2j7r5      Container created
+9m56s       Normal    Completed                      job/locust-recovery-v1-four-workers            Job completed
+8m55s       Normal    Killing                        pod/ai-high-load-service-68dcf899f9-dzd9q      Stopping container service
+8m55s       Normal    ScalingReplicaSet              deployment/ai-high-load-service                Scaled up replica set ai-high-load-service-6cbf5dc89d from 0 to 1
+8m55s       Normal    Killing                        pod/ai-high-load-service-68dcf899f9-vkcxb      Stopping container service
+8m55s       Normal    Killing                        pod/ai-high-load-service-68dcf899f9-2j7r5      Stopping container service
+8m55s       Normal    SuccessfulCreate               replicaset/ai-high-load-service-6cbf5dc89d     Created pod: ai-high-load-service-6cbf5dc89d-ljcnh
+8m55s       Normal    SuccessfulDelete               replicaset/ai-high-load-service-68dcf899f9     Deleted pod: ai-high-load-service-68dcf899f9-2j7r5
+8m55s       Normal    SuccessfulDelete               replicaset/ai-high-load-service-68dcf899f9     Deleted pod: ai-high-load-service-68dcf899f9-dzd9q
+8m55s       Normal    SuccessfulDelete               replicaset/ai-high-load-service-68dcf899f9     Deleted pod: ai-high-load-service-68dcf899f9-vkcxb
+8m55s       Normal    Created                        pod/ai-high-load-service-6cbf5dc89d-ljcnh      Container created
+8m55s       Normal    Pulled                         pod/ai-high-load-service-6cbf5dc89d-ljcnh      Container image "ai-high-load-service:recovery-v1" already present on machine and can be accessed by the pod
+8m55s       Normal    Scheduled                      pod/ai-high-load-service-6cbf5dc89d-ljcnh      Successfully assigned ai-high-load/ai-high-load-service-6cbf5dc89d-ljcnh to ai-high-load-worker
+8m55s       Normal    ScalingReplicaSet              deployment/ai-high-load-service                Scaled down replica set ai-high-load-service-68dcf899f9 from 5 to 2
+8m54s       Normal    Started                        pod/ai-high-load-service-6cbf5dc89d-ljcnh      Container started
+8m53s       Normal    ScalingReplicaSet              deployment/ai-high-load-service                Scaled down replica set ai-high-load-service-68dcf899f9 from 2 to 1
+8m53s       Normal    Killing                        pod/ai-high-load-service-68dcf899f9-mnl6q      Stopping container service
+8m53s       Normal    SuccessfulCreate               replicaset/ai-high-load-service-6cbf5dc89d     Created pod: ai-high-load-service-6cbf5dc89d-jzc44
+8m53s       Normal    Scheduled                      pod/ai-high-load-service-6cbf5dc89d-jzc44      Successfully assigned ai-high-load/ai-high-load-service-6cbf5dc89d-jzc44 to ai-high-load-worker
+8m53s       Normal    SuccessfulDelete               replicaset/ai-high-load-service-68dcf899f9     Deleted pod: ai-high-load-service-68dcf899f9-mnl6q
+8m52s       Normal    Created                        pod/ai-high-load-service-6cbf5dc89d-jzc44      Container created
+8m52s       Normal    Pulled                         pod/ai-high-load-service-6cbf5dc89d-jzc44      Container image "ai-high-load-service:recovery-v1" already present on machine and can be accessed by the pod
+8m52s       Normal    Started                        pod/ai-high-load-service-6cbf5dc89d-jzc44      Container started
+8m50s       Normal    Killing                        pod/ai-high-load-service-68dcf899f9-xlczc      Stopping container service
+8m50s       Normal    SuccessfulDelete               replicaset/ai-high-load-service-68dcf899f9     Deleted pod: ai-high-load-service-68dcf899f9-xlczc
+8m49s       Normal    SuccessfulCreate               job/locust-recovery-v1-procs1                  Created pod: locust-recovery-v1-procs1-jtq45
+8m49s       Normal    Scheduled                      pod/locust-recovery-v1-procs1-jtq45            Successfully assigned ai-high-load/locust-recovery-v1-procs1-jtq45 to ai-high-load-control-plane
+8m48s       Normal    Pulled                         pod/locust-recovery-v1-procs1-jtq45            Container image "locustio/locust:2.48.0" already present on machine and can be accessed by the pod
+8m48s       Normal    Started                        pod/locust-recovery-v1-procs1-jtq45            Container started
+8m48s       Normal    Created                        pod/locust-recovery-v1-procs1-jtq45            Container created
+8m43s       Warning   FailedGetResourceMetric        horizontalpodautoscaler/ai-high-load-service   failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+8m43s       Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/ai-high-load-service   invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+8m28s       Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/ai-high-load-service   invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+8m28s       Warning   FailedGetResourceMetric        horizontalpodautoscaler/ai-high-load-service   failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+8m13s       Normal    SuccessfulCreate               replicaset/ai-high-load-service-6cbf5dc89d     Created pod: ai-high-load-service-6cbf5dc89d-4sqp4
+8m13s       Normal    Scheduled                      pod/ai-high-load-service-6cbf5dc89d-4sqp4      Successfully assigned ai-high-load/ai-high-load-service-6cbf5dc89d-4sqp4 to ai-high-load-worker
+8m13s       Normal    Scheduled                      pod/ai-high-load-service-6cbf5dc89d-pxrsv      Successfully assigned ai-high-load/ai-high-load-service-6cbf5dc89d-pxrsv to ai-high-load-worker
+8m13s       Normal    SuccessfulRescale              horizontalpodautoscaler/ai-high-load-service   New size: 4; reason: cpu resource utilization (percentage of request) above target
+8m13s       Normal    SuccessfulCreate               replicaset/ai-high-load-service-6cbf5dc89d     Created pod: ai-high-load-service-6cbf5dc89d-pxrsv
+8m12s       Normal    Created                        pod/ai-high-load-service-6cbf5dc89d-4sqp4      Container created
+8m12s       Normal    Pulled                         pod/ai-high-load-service-6cbf5dc89d-4sqp4      Container image "ai-high-load-service:recovery-v1" already present on machine and can be accessed by the pod
+8m12s       Normal    Started                        pod/ai-high-load-service-6cbf5dc89d-4sqp4      Container started
+8m12s       Normal    Pulled                         pod/ai-high-load-service-6cbf5dc89d-pxrsv      Container image "ai-high-load-service:recovery-v1" already present on machine and can be accessed by the pod
+8m12s       Normal    Created                        pod/ai-high-load-service-6cbf5dc89d-pxrsv      Container created
+8m12s       Normal    Started                        pod/ai-high-load-service-6cbf5dc89d-pxrsv      Container started
+7m43s       Normal    SuccessfulRescale              horizontalpodautoscaler/ai-high-load-service   New size: 5; reason: cpu resource utilization (percentage of request) above target
+7m43s       Normal    ScalingReplicaSet              deployment/ai-high-load-service                (combined from similar events): Scaled up replica set ai-high-load-service-6cbf5dc89d from 4 to 5
+7m43s       Normal    Scheduled                      pod/ai-high-load-service-6cbf5dc89d-hhjq2      Successfully assigned ai-high-load/ai-high-load-service-6cbf5dc89d-hhjq2 to ai-high-load-worker
+7m43s       Normal    SuccessfulCreate               replicaset/ai-high-load-service-6cbf5dc89d     Created pod: ai-high-load-service-6cbf5dc89d-hhjq2
+7m42s       Normal    Started                        pod/ai-high-load-service-6cbf5dc89d-hhjq2      Container started
+7m42s       Normal    Pulled                         pod/ai-high-load-service-6cbf5dc89d-hhjq2      Container image "ai-high-load-service:recovery-v1" already present on machine and can be accessed by the pod
+7m42s       Normal    Created                        pod/ai-high-load-service-6cbf5dc89d-hhjq2      Container created
+7m12s       Normal    Completed                      job/locust-recovery-v1-procs1                  Job completed
+6m35s       Normal    Scheduled                      pod/locust-recovery-v1-500-final-g4t9q         Successfully assigned ai-high-load/locust-recovery-v1-500-final-g4t9q to ai-high-load-control-plane
+6m35s       Normal    SuccessfulCreate               job/locust-recovery-v1-500-final               Created pod: locust-recovery-v1-500-final-g4t9q
+6m34s       Normal    Pulled                         pod/locust-recovery-v1-500-final-g4t9q         Container image "locustio/locust:2.48.0" already present on machine and can be accessed by the pod
+6m34s       Normal    Created                        pod/locust-recovery-v1-500-final-g4t9q         Container created
+6m34s       Normal    Started                        pod/locust-recovery-v1-500-final-g4t9q         Container started
+68s         Normal    Completed                      job/locust-recovery-v1-500-final               Job completed
+65s         Normal    Scheduled                      pod/locust-recovery-v1-1050-final-58d72        Successfully assigned ai-high-load/locust-recovery-v1-1050-final-58d72 to ai-high-load-control-plane
+65s         Normal    SuccessfulCreate               job/locust-recovery-v1-1050-final              Created pod: locust-recovery-v1-1050-final-58d72
+65s         Normal    Created                        pod/locust-recovery-v1-1050-final-58d72        Container created
+65s         Normal    Started                        pod/locust-recovery-v1-1050-final-58d72        Container started
+65s         Normal    Pulled                         pod/locust-recovery-v1-1050-final-58d72        Container image "locustio/locust:2.48.0" already present on machine and can be accessed by the pod

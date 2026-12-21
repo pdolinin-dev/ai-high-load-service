@@ -1,0 +1,47 @@
+﻿[2026-12-21 11:59:07,629] cache-ab-v1-repeat-4-cache-sl95b/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-21 11:59:07,676] cache-ab-v1-repeat-4-cache-sl95b/INFO/locust.runners: cache-ab-v1-repeat-4-cache-sl95b_0a51af4c95b44bc7a5602629b0dd8ebb (index 0) reported as ready. 1 workers connected.
+[2026-12-21 11:59:07,678] cache-ab-v1-repeat-4-cache-sl95b/INFO/locust.runners: cache-ab-v1-repeat-4-cache-sl95b_04e11b91cdec47f3972bafba23aea081 (index 1) reported as ready. 2 workers connected.
+[2026-12-21 11:59:07,683] cache-ab-v1-repeat-4-cache-sl95b/INFO/locust.runners: cache-ab-v1-repeat-4-cache-sl95b_5aeaf6a0f3b0406f95db12616c70ac67 (index 2) reported as ready. 3 workers connected.
+[2026-12-21 11:59:07,684] cache-ab-v1-repeat-4-cache-sl95b/INFO/locust.runners: cache-ab-v1-repeat-4-cache-sl95b_affa4bff496c4f3db63104f9ad6d356c (index 3) reported as ready. 4 workers connected.
+[2026-12-21 11:59:08,672] cache-ab-v1-repeat-4-cache-sl95b/INFO/locust.main: Run time limit set to 70 seconds
+[2026-12-21 11:59:08,673] cache-ab-v1-repeat-4-cache-sl95b/INFO/locust.runners: Sending spawn jobs of 100 users at 25.00 spawn rate to 4 ready workers
+[2026-12-21 11:59:11,689] cache-ab-v1-repeat-4-cache-sl95b/INFO/locust.runners: Resetting stats
+
+[2026-12-21 11:59:11,691] cache-ab-v1-repeat-4-cache-sl95b/INFO/locust.runners: All users spawned: {"CacheReadUser": 100} (100 total users)
+[2026-12-21 11:59:11,700] cache-ab-v1-repeat-4-cache-sl95b/INFO/locust.runners: Resetting stats
+
+[2026-12-21 11:59:11,703] cache-ab-v1-repeat-4-cache-sl95b/INFO/locust.runners: Resetting stats
+
+[2026-12-21 11:59:11,704] cache-ab-v1-repeat-4-cache-sl95b/INFO/locust.runners: Resetting stats
+
+[2026-12-21 11:59:11,702] cache-ab-v1-repeat-4-cache-sl95b/INFO/locust.runners: Resetting stats
+
+[2026-12-21 12:00:18,668] cache-ab-v1-repeat-4-cache-sl95b/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-21 12:00:18,669] cache-ab-v1-repeat-4-cache-sl95b/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-21 12:00:18,669] cache-ab-v1-repeat-4-cache-sl95b/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-21 12:00:18,669] cache-ab-v1-repeat-4-cache-sl95b/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-21 12:00:18,669] cache-ab-v1-repeat-4-cache-sl95b/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-21 12:00:18,758] cache-ab-v1-repeat-4-cache-sl95b/INFO/locust.main: Shutting down (exit code 0)
+[2026-12-21 12:00:18,759] cache-ab-v1-repeat-4-cache-sl95b/INFO/locust.runners: Worker 'cache-ab-v1-repeat-4-cache-sl95b_affa4bff496c4f3db63104f9ad6d356c' (index 3) quit. 0 workers ready.
+[2026-12-21 12:00:18,764] cache-ab-v1-repeat-4-cache-sl95b/INFO/locust.main: Shutting down (exit code 0)
+[2026-12-21 12:00:18,764] cache-ab-v1-repeat-4-cache-sl95b/INFO/locust.main: Shutting down (exit code 0)
+[2026-12-21 12:00:18,764] cache-ab-v1-repeat-4-cache-sl95b/INFO/locust.runners: Worker 'cache-ab-v1-repeat-4-cache-sl95b_0a51af4c95b44bc7a5602629b0dd8ebb' (index 0) quit. 0 workers ready.
+[2026-12-21 12:00:18,764] cache-ab-v1-repeat-4-cache-sl95b/INFO/locust.runners: Worker 'cache-ab-v1-repeat-4-cache-sl95b_04e11b91cdec47f3972bafba23aea081' (index 1) quit. 0 workers ready.
+[2026-12-21 12:00:18,770] cache-ab-v1-repeat-4-cache-sl95b/INFO/locust.main: Shutting down (exit code 0)
+[2026-12-21 12:00:18,771] cache-ab-v1-repeat-4-cache-sl95b/INFO/locust.runners: Worker 'cache-ab-v1-repeat-4-cache-sl95b_5aeaf6a0f3b0406f95db12616c70ac67' (index 2) quit. 0 workers ready.
+[2026-12-21 12:00:18,771] cache-ab-v1-repeat-4-cache-sl95b/INFO/locust.runners: The last worker quit, stopping test.
+[2026-12-21 12:00:19,671] cache-ab-v1-repeat-4-cache-sl95b/INFO/locust.main: Shutting down (exit code 0)
+RESULT_JSON={"average_ms": 11.578087954727577, "duration_seconds": 67.07872891426086, "failures": 0, "fixture_prefix": "cab-2ec62959621c", "mode": "cache", "p50_ms": 10, "p95_ms": 22, "p99_ms": 31, "requests": 33597, "rps": 500.8592223466732}
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      GET analysis (cache)                                                           33597     0(0.00%) |     11       1      43     10 |  500.86        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     33597     0(0.00%) |     11       1      43     10 |  500.86        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      GET analysis (cache)                                                                   10     12     14     15     18     22     28     31     38     42     43  33597
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             10     12     14     15     18     22     28     31     38     42     43  33597
+

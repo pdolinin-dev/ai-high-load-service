@@ -1,0 +1,47 @@
+﻿[2026-12-21 11:49:21,770] cache-ab-v1-3-recompute-gb5vd/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-21 11:49:21,806] cache-ab-v1-3-recompute-gb5vd/INFO/locust.runners: cache-ab-v1-3-recompute-gb5vd_1fae796c0efd4648accc368bdcdf6c70 (index 0) reported as ready. 1 workers connected.
+[2026-12-21 11:49:21,811] cache-ab-v1-3-recompute-gb5vd/INFO/locust.runners: cache-ab-v1-3-recompute-gb5vd_6f22794d81ab4c7b956d9b536d247e69 (index 1) reported as ready. 2 workers connected.
+[2026-12-21 11:49:21,813] cache-ab-v1-3-recompute-gb5vd/INFO/locust.runners: cache-ab-v1-3-recompute-gb5vd_9923e2f6381844f2bf994fd5eb6b6a63 (index 2) reported as ready. 3 workers connected.
+[2026-12-21 11:49:21,814] cache-ab-v1-3-recompute-gb5vd/INFO/locust.runners: cache-ab-v1-3-recompute-gb5vd_cf76785797cf443faa8c9583b28c73ca (index 3) reported as ready. 4 workers connected.
+[2026-12-21 11:49:22,805] cache-ab-v1-3-recompute-gb5vd/INFO/locust.main: Run time limit set to 70 seconds
+[2026-12-21 11:49:22,806] cache-ab-v1-3-recompute-gb5vd/INFO/locust.runners: Sending spawn jobs of 100 users at 25.00 spawn rate to 4 ready workers
+[2026-12-21 11:49:25,832] cache-ab-v1-3-recompute-gb5vd/INFO/locust.runners: Resetting stats
+
+[2026-12-21 11:49:25,832] cache-ab-v1-3-recompute-gb5vd/INFO/locust.runners: All users spawned: {"CacheReadUser": 100} (100 total users)
+[2026-12-21 11:49:25,836] cache-ab-v1-3-recompute-gb5vd/INFO/locust.runners: Resetting stats
+
+[2026-12-21 11:49:25,839] cache-ab-v1-3-recompute-gb5vd/INFO/locust.runners: Resetting stats
+
+[2026-12-21 11:49:25,839] cache-ab-v1-3-recompute-gb5vd/INFO/locust.runners: Resetting stats
+
+[2026-12-21 11:49:25,839] cache-ab-v1-3-recompute-gb5vd/INFO/locust.runners: Resetting stats
+
+[2026-12-21 11:50:32,802] cache-ab-v1-3-recompute-gb5vd/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-21 11:50:32,803] cache-ab-v1-3-recompute-gb5vd/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-21 11:50:32,803] cache-ab-v1-3-recompute-gb5vd/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-21 11:50:32,803] cache-ab-v1-3-recompute-gb5vd/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-21 11:50:32,803] cache-ab-v1-3-recompute-gb5vd/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-21 11:50:32,885] cache-ab-v1-3-recompute-gb5vd/INFO/locust.main: Shutting down (exit code 0)
+[2026-12-21 11:50:32,886] cache-ab-v1-3-recompute-gb5vd/INFO/locust.main: Shutting down (exit code 0)
+[2026-12-21 11:50:32,887] cache-ab-v1-3-recompute-gb5vd/INFO/locust.runners: Worker 'cache-ab-v1-3-recompute-gb5vd_9923e2f6381844f2bf994fd5eb6b6a63' (index 2) quit. 0 workers ready.
+[2026-12-21 11:50:32,888] cache-ab-v1-3-recompute-gb5vd/INFO/locust.runners: Worker 'cache-ab-v1-3-recompute-gb5vd_cf76785797cf443faa8c9583b28c73ca' (index 3) quit. 0 workers ready.
+[2026-12-21 11:50:32,889] cache-ab-v1-3-recompute-gb5vd/INFO/locust.main: Shutting down (exit code 0)
+[2026-12-21 11:50:32,889] cache-ab-v1-3-recompute-gb5vd/INFO/locust.main: Shutting down (exit code 0)
+[2026-12-21 11:50:32,890] cache-ab-v1-3-recompute-gb5vd/INFO/locust.runners: Worker 'cache-ab-v1-3-recompute-gb5vd_6f22794d81ab4c7b956d9b536d247e69' (index 1) quit. 0 workers ready.
+[2026-12-21 11:50:32,890] cache-ab-v1-3-recompute-gb5vd/INFO/locust.runners: Worker 'cache-ab-v1-3-recompute-gb5vd_1fae796c0efd4648accc368bdcdf6c70' (index 0) quit. 0 workers ready.
+[2026-12-21 11:50:32,890] cache-ab-v1-3-recompute-gb5vd/INFO/locust.runners: The last worker quit, stopping test.
+[2026-12-21 11:50:33,805] cache-ab-v1-3-recompute-gb5vd/INFO/locust.main: Shutting down (exit code 0)
+RESULT_JSON={"average_ms": 15.48413275891929, "duration_seconds": 67.05634880065918, "failures": 0, "fixture_prefix": "cab-da28ffb47eed", "mode": "recompute", "p50_ms": 13, "p95_ms": 31, "p99_ms": 44, "requests": 33599, "rps": 501.0562102013779}
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      GET analysis (recompute)                                                       33599     0(0.00%) |     15       2      78     13 |  501.06        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     33599     0(0.00%) |     15       2      78     13 |  501.06        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      GET analysis (recompute)                                                               13     16     18     19     25     31     39     44     60     74     78  33599
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             13     16     18     19     25     31     39     44     60     74     78  33599
+

@@ -1,0 +1,47 @@
+﻿NAME                                             READY   STATUS      RESTARTS        AGE     IP            NODE                         NOMINATED NODE   READINESS GATES
+pod/ai-high-load-service-6cbf5dc89d-4sqp4        1/1     Running     0               132m    10.244.1.22   ai-high-load-worker          <none>           <none>
+pod/ai-high-load-service-6cbf5dc89d-pxrsv        1/1     Running     0               132m    10.244.1.21   ai-high-load-worker          <none>           <none>
+pod/cache-ab-service-846d669769-hmnzh            1/1     Running     0               92m     10.244.1.25   ai-high-load-worker          <none>           <none>
+pod/cache-ab-service-846d669769-scvnh            1/1     Running     0               92m     10.244.1.24   ai-high-load-worker          <none>           <none>
+pod/cache-ab-v1-1-cache-zgrbm                    0/1     Completed   0               92m     10.244.0.16   ai-high-load-control-plane   <none>           <none>
+pod/cache-ab-v1-2-recompute-7gzt4                0/1     Completed   0               90m     10.244.0.17   ai-high-load-control-plane   <none>           <none>
+pod/cache-ab-v1-3-recompute-gb5vd                0/1     Completed   0               89m     10.244.0.18   ai-high-load-control-plane   <none>           <none>
+pod/cache-ab-v1-4-cache-t2whr                    0/1     Completed   0               88m     10.244.0.19   ai-high-load-control-plane   <none>           <none>
+pod/cache-ab-v1-repeat-1-cache-mmtkj             0/1     Completed   0               83m     10.244.0.21   ai-high-load-control-plane   <none>           <none>
+pod/cache-ab-v1-repeat-2-recompute-grfzx         0/1     Completed   0               82m     10.244.0.22   ai-high-load-control-plane   <none>           <none>
+pod/cache-ab-v1-repeat-3-recompute-9nxf5         0/1     Completed   0               81m     10.244.0.23   ai-high-load-control-plane   <none>           <none>
+pod/cache-ab-v1-repeat-4-cache-sl95b             0/1     Completed   0               79m     10.244.0.24   ai-high-load-control-plane   <none>           <none>
+pod/cache-ab-v1-repeat-seed-h76dp                0/1     Completed   0               83m     10.244.0.20   ai-high-load-control-plane   <none>           <none>
+pod/cache-ab-v1-seed-2jc9q                       0/1     Completed   0               92m     10.244.0.15   ai-high-load-control-plane   <none>           <none>
+pod/locust-1000-rps-l2bj2                        0/1     Completed   0               21h     <none>        ai-high-load-control-plane   <none>           <none>
+pod/locust-1000-rps-v2-zdh4m                     0/1     Completed   0               20h     <none>        ai-high-load-control-plane   <none>           <none>
+pod/locust-1000-rps-v3-h77f7                     0/1     Completed   0               20h     <none>        ai-high-load-control-plane   <none>           <none>
+pod/locust-1050-rps-check-h6xlx                  0/1     Completed   0               20h     <none>        ai-high-load-control-plane   <none>           <none>
+pod/locust-1050-rps-cpu2-check-hbfxn             0/1     Error       0               4h56m   10.244.0.6    ai-high-load-control-plane   <none>           <none>
+pod/locust-1050-rps-cpu2-warm-zqlgq              0/1     Completed   0               4h52m   10.244.0.7    ai-high-load-control-plane   <none>           <none>
+pod/locust-cache-v1-ingest-check-l4szv           0/1     Completed   0               77m     10.244.0.25   ai-high-load-control-plane   <none>           <none>
+pod/locust-final-1050-rps-cpu2-z2m7j             0/1     Completed   0               4h50m   10.244.0.8    ai-high-load-control-plane   <none>           <none>
+pod/locust-profile-c9cft                         0/1     Completed   0               20h     <none>        ai-high-load-control-plane   <none>           <none>
+pod/locust-recovery-v1-1050-final-58d72          0/1     Completed   0               125m    10.244.0.12   ai-high-load-control-plane   <none>           <none>
+pod/locust-recovery-v1-500-final-g4t9q           0/1     Completed   0               131m    10.244.0.11   ai-high-load-control-plane   <none>           <none>
+pod/locust-recovery-v1-four-workers-v2rmd        0/1     Completed   0               136m    10.244.0.9    ai-high-load-control-plane   <none>           <none>
+pod/locust-recovery-v1-nodelay-check-5b7fz       0/1     Completed   0               113m    10.244.0.14   ai-high-load-control-plane   <none>           <none>
+pod/locust-recovery-v1-procs1-jtq45              0/1     Completed   0               133m    10.244.0.10   ai-high-load-control-plane   <none>           <none>
+pod/locust-recovery-v1-two-workers-check-b4rjk   0/1     Completed   0               116m    10.244.0.13   ai-high-load-control-plane   <none>           <none>
+pod/locust-screenshots-01-b8tm4                  0/1     Completed   0               33m     10.244.0.26   ai-high-load-control-plane   <none>           <none>
+pod/locust-screenshots-alert-01-r2kdr            0/1     Completed   0               17m     10.244.0.27   ai-high-load-control-plane   <none>           <none>
+pod/redis-master-0                               2/2     Running     4 (4h57m ago)   21h     10.244.1.10   ai-high-load-worker          <none>           <none>
+
+NAME                                                       REFERENCE                         TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/ai-high-load-service   Deployment/ai-high-load-service   cpu: 1%/70%   2         5         2          21h
+
+NAME                           TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE   SELECTOR
+service/ai-high-load-service   ClusterIP   10.96.146.144   <none>        80/TCP     21h   app.kubernetes.io/name=ai-high-load-service
+service/cache-ab-service       ClusterIP   10.96.42.47     <none>        80/TCP     92m   app.kubernetes.io/name=cache-ab-service
+service/redis-headless         ClusterIP   None            <none>        6379/TCP   21h   app.kubernetes.io/instance=redis,app.kubernetes.io/name=redis
+service/redis-master           ClusterIP   10.96.244.29    <none>        6379/TCP   21h   app.kubernetes.io/component=master,app.kubernetes.io/instance=redis,app.kubernetes.io/name=redis
+service/redis-metrics          ClusterIP   10.96.187.46    <none>        9121/TCP   21h   app.kubernetes.io/instance=redis,app.kubernetes.io/name=redis
+
+NAME                                             CLASS   HOSTS              ADDRESS         PORTS   AGE
+ingress.networking.k8s.io/ai-high-load-service   nginx   ai-service.local   10.96.142.222   80      21h
+ingress.networking.k8s.io/cache-ab-service       nginx   cache-ab.local     10.96.142.222   80      92m

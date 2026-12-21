@@ -1,0 +1,47 @@
+﻿[2026-12-21 11:07:35,423] locust-recovery-v1-500-final-g4t9q/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-21 11:07:35,503] locust-recovery-v1-500-final-g4t9q/INFO/locust.runners: locust-recovery-v1-500-final-g4t9q_704a17e61d494f998b86c435bbdcf791 (index 0) reported as ready. 1 workers connected.
+[2026-12-21 11:07:35,509] locust-recovery-v1-500-final-g4t9q/INFO/locust.runners: locust-recovery-v1-500-final-g4t9q_ed9d5732b1c2470382767bac7983120d (index 1) reported as ready. 2 workers connected.
+[2026-12-21 11:07:35,511] locust-recovery-v1-500-final-g4t9q/INFO/locust.runners: locust-recovery-v1-500-final-g4t9q_1920341f067a4893bc5ff755157981ff (index 2) reported as ready. 3 workers connected.
+[2026-12-21 11:07:35,512] locust-recovery-v1-500-final-g4t9q/INFO/locust.runners: locust-recovery-v1-500-final-g4t9q_4fabb92ba06b4bbeba65dc2a47466bdf (index 3) reported as ready. 4 workers connected.
+[2026-12-21 11:07:36,497] locust-recovery-v1-500-final-g4t9q/INFO/locust.main: Run time limit set to 320 seconds
+[2026-12-21 11:07:36,498] locust-recovery-v1-500-final-g4t9q/INFO/locust.runners: Sending spawn jobs of 100 users at 25.00 spawn rate to 4 ready workers
+[2026-12-21 11:07:39,527] locust-recovery-v1-500-final-g4t9q/INFO/locust.runners: Resetting stats
+
+[2026-12-21 11:07:39,528] locust-recovery-v1-500-final-g4t9q/INFO/locust.runners: All users spawned: {"MetricsUser": 100} (100 total users)
+[2026-12-21 11:07:39,537] locust-recovery-v1-500-final-g4t9q/INFO/locust.runners: Resetting stats
+
+[2026-12-21 11:07:39,537] locust-recovery-v1-500-final-g4t9q/INFO/locust.runners: Resetting stats
+
+[2026-12-21 11:07:39,539] locust-recovery-v1-500-final-g4t9q/INFO/locust.runners: Resetting stats
+
+[2026-12-21 11:07:39,541] locust-recovery-v1-500-final-g4t9q/INFO/locust.runners: Resetting stats
+
+[2026-12-21 11:12:56,479] locust-recovery-v1-500-final-g4t9q/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-21 11:12:56,480] locust-recovery-v1-500-final-g4t9q/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-21 11:12:56,481] locust-recovery-v1-500-final-g4t9q/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-21 11:12:56,481] locust-recovery-v1-500-final-g4t9q/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-21 11:12:56,481] locust-recovery-v1-500-final-g4t9q/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-21 11:12:56,559] locust-recovery-v1-500-final-g4t9q/INFO/locust.main: Shutting down (exit code 0)
+[2026-12-21 11:12:56,560] locust-recovery-v1-500-final-g4t9q/INFO/locust.runners: Worker 'locust-recovery-v1-500-final-g4t9q_1920341f067a4893bc5ff755157981ff' (index 2) quit. 0 workers ready.
+[2026-12-21 11:12:56,564] locust-recovery-v1-500-final-g4t9q/INFO/locust.main: Shutting down (exit code 0)
+[2026-12-21 11:12:56,565] locust-recovery-v1-500-final-g4t9q/INFO/locust.runners: Worker 'locust-recovery-v1-500-final-g4t9q_ed9d5732b1c2470382767bac7983120d' (index 1) quit. 0 workers ready.
+[2026-12-21 11:12:56,588] locust-recovery-v1-500-final-g4t9q/INFO/locust.main: Shutting down (exit code 0)
+[2026-12-21 11:12:56,588] locust-recovery-v1-500-final-g4t9q/INFO/locust.runners: Worker 'locust-recovery-v1-500-final-g4t9q_4fabb92ba06b4bbeba65dc2a47466bdf' (index 3) quit. 0 workers ready.
+[2026-12-21 11:12:56,591] locust-recovery-v1-500-final-g4t9q/INFO/locust.main: Shutting down (exit code 0)
+[2026-12-21 11:12:56,591] locust-recovery-v1-500-final-g4t9q/INFO/locust.runners: Worker 'locust-recovery-v1-500-final-g4t9q_704a17e61d494f998b86c435bbdcf791' (index 0) quit. 0 workers ready.
+[2026-12-21 11:12:56,591] locust-recovery-v1-500-final-g4t9q/INFO/locust.runners: The last worker quit, stopping test.
+[2026-12-21 11:12:57,483] locust-recovery-v1-500-final-g4t9q/INFO/locust.main: Shutting down (exit code 0)
+RESULT_JSON={"average_ms": 18.01800910277811, "duration_seconds": 316.79775381088257, "failures": 0, "latency_pass": true, "p50_ms": 17, "p95_goal_pass": true, "p95_ms": 31, "p99_ms": 44, "reliability_pass": true, "requests": 158497, "rps": 500.30973418649074, "throughput_pass": false}
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     POST /api/v1/metrics                                                          158497     0(0.00%) |     18       2     132     17 |  500.31        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    158497     0(0.00%) |     18       2     132     17 |  500.31        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     POST /api/v1/metrics                                                                   17     19     20     22     26     31     38     44     71    110    130 158497
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             17     19     20     22     26     31     38     44     71    110    130 158497
+
