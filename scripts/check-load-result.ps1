@@ -1,4 +1,8 @@
-param([Parameter(Mandatory = $true)][string]$SummaryPath)
+param(
+    [Parameter(Mandatory = $true)][string]$SummaryPath,
+    [double]$MinimumRps = 1000,
+    [switch]$RequireP95
+)
 
 $ErrorActionPreference = 'Stop'
 $result = Get-Content -Raw -Encoding utf8 -LiteralPath $SummaryPath | ConvertFrom-Json
@@ -7,8 +11,11 @@ $result = Get-Content -Raw -Encoding utf8 -LiteralPath $SummaryPath | ConvertFro
 if ($result.requests -le 0 -or $result.duration_seconds -lt 300) {
     throw 'Insufficient measurement duration or no requests.'
 }
-if ($result.rps -lt 1000) {
+if ($result.rps -lt $MinimumRps) {
     throw "Throughput requirement failed: $($result.rps) RPS."
+}
+if ($RequireP95 -and ($null -eq $result.p95_ms -or $result.p95_ms -ge 50)) {
+    throw "Strict latency goal failed: p95=$($result.p95_ms) ms."
 }
 if ($null -eq $result.average_ms -or $result.average_ms -ge 50) {
     throw "Latency requirement failed: average=$($result.average_ms) ms."

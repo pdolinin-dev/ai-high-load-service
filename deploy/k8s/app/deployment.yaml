@@ -28,7 +28,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: service
-          image: ai-high-load-service:compact
+          image: ai-high-load-service:recovery-v1
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
@@ -38,6 +38,10 @@ spec:
             - configMapRef:
                 name: ai-high-load-service
           env:
+            # На текущей нагрузке одного потока Go на реплику достаточно;
+            # ограничение снижает расходы межпоточной синхронизации.
+            - name: GOMAXPROCS
+              value: "1"
             - name: REDIS_PASSWORD
               valueFrom:
                 secretKeyRef:

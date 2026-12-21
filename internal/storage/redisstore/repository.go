@@ -43,9 +43,10 @@ type Repository struct {
 
 func New(config Config) *Repository {
 	client := redis.NewClient(&redis.Options{
-		Addr:     config.Address,
-		Password: config.Password,
-		DB:       config.Database,
+		Addr:                  config.Address,
+		Password:              config.Password,
+		DB:                    config.Database,
+		ContextTimeoutEnabled: true,
 	})
 	return &Repository{client: client, historyTTL: config.HistoryTTL}
 }

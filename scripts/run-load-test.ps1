@@ -16,6 +16,8 @@ $job.metadata.name = $Name
 $job.spec.template.spec.containers[0].args = @(
     '-f', '/mnt/locust/locustfile.py', '--headless',
     '--processes', "$Processes", '--reset-stats',
+    # Даём запросам завершиться, чтобы остановка теста не порождала отмены HTTP 499.
+    '--stop-timeout', '10',
     '-u', "$Users", '-r', '25', '-t', $Duration,
     '--host', 'http://ingress-nginx-controller.ingress-nginx.svc.cluster.local',
     '--only-summary'

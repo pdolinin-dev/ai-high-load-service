@@ -32,6 +32,9 @@ func main() {
 }
 
 func run(logger *slog.Logger) error {
+	signalContext, stopSignals := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
+	defer stopSignals()
+
 	settings, err := config.Load()
 	if err != nil {
 		return err
@@ -44,12 +47,6 @@ func run(logger *slog.Logger) error {
 		HistoryTTL: settings.HistoryTTL,
 	})
 	defer repository.Close()
-
-	startupContext, startupCancel := context.WithTimeout(context.Background(), 5*time.Second)
-	defer startupCancel()
-	if err := repository.Ping(startupContext); err != nil {
-		return err
-	}
 
 	analyzer, err := analytics.New(analytics.Config{
 		WindowSize: settings.WindowSize,
@@ -116,8 +113,12 @@ func run(logger *slog.Logger) error {
 		serverErrors <- server.ListenAndServe()
 	}()
 
-	signalContext, stopSignals := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
-	defer stopSignals()
+	// HTTP запускается сразу: liveness не зависит от Redis, readiness проверяет его отдельно.
+	go func() {
+		if err := waitForRedis(signalContext, repository, time.Second, logger); err == nil {
+			logger.Info("Redis готов, сервис может принимать нагрузку")
+		}
+	}()
 	select {
 	case <-signalContext.Done():
 		logger.Info("получен сигнал остановки")
