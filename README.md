@@ -1,20 +1,19 @@
 # AI High Load Service
 
-Учебный высоконагруженный сервис на Go принимает поток метрик CPU/RPS,
+Высоконагруженный сервис на Go принимает поток метрик CPU/RPS,
 вычисляет скользящее среднее по окну из 50 событий и ищет аномалии по
-правилу `|z-score| > 2`. Общее окно и последний результат хранятся в Redis,
-поэтому несколько реплик сервиса используют одинаковую историю.
+правилу `|z-score| > 2`. Общее окно и последний результат хранятся в Redis.
 
 ## Возможности
 
-- HTTP API для приёма метрик и чтения последнего результата;
-- bounded channel и пул worker goroutines;
-- rolling average и z-score на чистом Go;
-- атомарное Redis-окно через Lua-скрипт;
-- Prometheus-метрики RPS, latency, ошибок, аномалий, очереди и кэша;
-- health/readiness endpoints;
-- контейнер без root на базе `scratch`;
-- unit-тесты, race detector и синтетическая проверка качества.
+- HTTP API для приёма метрик и чтения последнего результата
+- bounded channel и пул worker goroutines
+- rolling average и z-score на чистом Go
+- атомарное Redis-окно через Lua-скрипт
+- Prometheus-метрики RPS, latency, ошибок, аномалий, очереди и кэша
+- health/readiness endpoints
+- контейнер без root на базе `scratch`
+- unit-тесты, race detector и синтетическая проверка качества
 
 ## HTTP API
 
@@ -34,18 +33,16 @@ Content-Type: application/json
 
 ### Остальные маршруты
 
-- `GET /api/v1/analyze/{device_id}` — последний результат из Redis;
-- `GET /healthz` — проверка процесса;
-- `GET /readyz` — проверка соединения с Redis;
-- `GET /metrics` — метрики Prometheus.
+- `GET /api/v1/analyze/{device_id}` - последний результат из Redis
+- `GET /healthz` - проверка процесса
+- `GET /readyz`  проверка соединения с Redis
+- `GET /metrics` - метрики Prometheus
 
 ## Локальный запуск
 
-Требуются Go 1.26+, Docker и Docker Compose. Исходное задание допускает Go 1.22+,
-но выбранные версии зависимостей требуют Go 1.26.
+Требуются Go 1.26+, Docker и Docker Compose
 
 ```powershell
-$env:Path += ";C:\Users\pavel\sdk\go1.26.1\bin"
 go test -race -cover ./...
 docker compose up --build -d
 curl.exe http://localhost:8080/healthz
